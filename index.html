@@ -595,6 +595,16 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .notice-box {
+      background: var(--amber-50);
+      border: 1px solid #fde68a;
+      color: var(--amber-700);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
     .detail-img {
       width: 100%;
       height: 280px;
@@ -734,17 +744,14 @@
           ♥ Đã lưu <span class="badge-count" id="savedCountBadge">0</span>
         </button>
 
-        <!-- Nút chỉ hiện khi tài khoản có quyền đăng phòng (Admin 1, Admin 2, hoặc Chủ trọ đã được duyệt) -->
         <button type="button" class="btn btn-orange hidden" id="openPostModalBtn">
           + Đăng phòng mới
         </button>
 
-        <!-- Nút quản lý tài khoản chỉ hiện khi đăng nhập bằng Admin 1 (vinh270907) -->
         <button type="button" class="btn btn-outline hidden" id="manageAccountsBtn">
           ⚙ Quản lý tài khoản
         </button>
 
-        <!-- Khi chưa đăng nhập -->
         <button type="button" class="btn btn-outline" id="openRegisterBtn">
           Đăng ký cho thuê
         </button>
@@ -752,7 +759,6 @@
           Đăng nhập
         </button>
 
-        <!-- Khi đã đăng nhập -->
         <div class="user-chip hidden" id="userChip">
           <span id="userLabel">Tài khoản</span>
           <span class="role-pill" id="userRolePill">Vai trò</span>
@@ -907,7 +913,6 @@
           <button type="button" class="auth-tab" id="tabRegister">Đăng ký cho thuê</button>
         </div>
 
-        <!-- Form Đăng nhập -->
         <form id="loginForm">
           <div class="field">
             <label for="loginIdentifier">Tên đăng nhập hoặc Gmail *</label>
@@ -920,8 +925,10 @@
           <button type="submit" class="btn btn-navy" style="width:100%;height:44px;">Đăng nhập</button>
         </form>
 
-        <!-- Form Đăng ký người cho thuê trọ: Gmail + SĐT + Mật khẩu + Nhập lại mật khẩu -->
         <form id="registerForm" class="hidden">
+          <div class="notice-box">
+            Tài khoản người cho thuê sau khi tạo sẽ ở trạng thái <strong>Chờ duyệt quyền</strong>. Chỉ khi được Admin duyệt mới có thể đăng phòng lên hệ thống.
+          </div>
           <div class="field">
             <label for="regEmail">Gmail *</label>
             <input type="email" id="regEmail" class="control" required placeholder="tenban@gmail.com" />
@@ -938,7 +945,7 @@
             <label for="regConfirmPassword">Nhập lại mật khẩu *</label>
             <input type="password" id="regConfirmPassword" class="control" required minlength="6" placeholder="Nhập lại mật khẩu giống ở trên" />
           </div>
-          <button type="submit" class="btn btn-orange" style="width:100%;height:44px;">Tạo tài khoản cho thuê</button>
+          <button type="submit" class="btn btn-orange" style="width:100%;height:44px;">Đăng ký &amp; Chờ duyệt quyền</button>
         </form>
       </div>
     </div>
@@ -1074,11 +1081,11 @@
     </div>
   </div>
 
-  <!-- Modal Quản lý tài khoản (Admin 2 & Người cho thuê trọ) -->
+  <!-- Modal Quản lý tài khoản -->
   <div class="modal-backdrop" id="accountsModal">
     <div class="modal-card" style="max-width:620px;">
       <div class="modal-header">
-        <h3>Quản lý Admin 2 &amp; Người cho thuê trọ</h3>
+        <h3>Quản lý Admin 2 &amp; Duyệt quyền người cho thuê</h3>
         <button type="button" class="close-btn" id="closeAccountsModal">✕</button>
       </div>
       <div class="modal-body">
@@ -1099,7 +1106,7 @@
 
         <hr style="border:none;border-top:1px solid var(--slate-200);margin:14px 0;" />
 
-        <h4 style="font-size:0.95rem;font-weight:800;margin-bottom:10px;color:var(--navy-950);">Danh sách người cho thuê trọ đã đăng ký</h4>
+        <h4 style="font-size:0.95rem;font-weight:800;margin-bottom:10px;color:var(--navy-950);">Danh sách người cho thuê trọ (cần duyệt quyền mới được đăng)</h4>
         <div id="landlordsListContainer"></div>
       </div>
     </div>
@@ -1119,7 +1126,6 @@
     import {
       getFirestore,
       collection,
-      addDoc,
       deleteDoc,
       updateDoc,
       doc,
@@ -1130,7 +1136,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // Nếu muốn đồng bộ dữ liệu trên mọi thiết bị qua đám mây, dán firebaseConfig thật vào đây:
     const firebaseConfig = {
       apiKey: "PASTE_API_KEY_HERE",
       authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
@@ -1140,13 +1145,11 @@
       appId: "PASTE_APP_ID"
     };
 
-    // Tài khoản Admin chính của bạn
     const PRIMARY_ADMIN = {
       username: "vinh270907",
       password: "vinh1234"
     };
 
-    // Slot Admin 2 để trống mặc định (bạn có thể điền sẵn hoặc cấu hình trong phần Quản lý tài khoản)
     const INITIAL_ADMIN_2 = {
       username: "",
       password: ""
@@ -1197,7 +1200,7 @@
       el.className = "toast";
       el.textContent = msg;
       wrap.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => el.remove(), 3200);
     }
 
     function escapeHTML(str) {
@@ -1224,10 +1227,15 @@
       }
     }
 
+    function isLandlordApproved(ownerId) {
+      const found = landlords.find((l) => l.id === ownerId);
+      return Boolean(found && found.approved === true);
+    }
+
     function canPostRooms() {
       if (!currentSession) return false;
       if (currentSession.role === "admin1" || currentSession.role === "admin2") return true;
-      if (currentSession.role === "landlord" && currentSession.approved === true) return true;
+      if (currentSession.role === "landlord") return isLandlordApproved(currentSession.ownerId);
       return false;
     }
 
@@ -1251,11 +1259,11 @@
         if (currentSession.role === "admin1" || currentSession.role === "admin2") {
           userRolePill.textContent = currentSession.role === "admin1" ? "Admin chính" : "Admin 2";
           userRolePill.className = "role-pill role-admin";
-        } else if (currentSession.approved) {
-          userRolePill.textContent = "Người cho thuê";
+        } else if (isLandlordApproved(currentSession.ownerId)) {
+          userRolePill.textContent = "Đã duyệt quyền";
           userRolePill.className = "role-pill role-landlord";
         } else {
-          userRolePill.textContent = "Chờ duyệt";
+          userRolePill.textContent = "Chờ duyệt quyền";
           userRolePill.className = "role-pill role-pending";
         }
 
@@ -1328,7 +1336,11 @@
       roomsGrid.innerHTML = filtered
         .map((room) => {
           const isSaved = savedIds.has(room.id);
-          const canDeleteThis = isPrimaryAdmin() || currentSession?.role === "admin2" || (currentSession?.ownerId && room.ownerId === currentSession.ownerId);
+          const canDeleteThis =
+            isPrimaryAdmin() ||
+            currentSession?.role === "admin2" ||
+            (currentSession?.ownerId && room.ownerId === currentSession.ownerId && isLandlordApproved(currentSession.ownerId));
+
           const specs = [
             `<span class="spec-badge">📐 ${escapeHTML(room.area)} m²</span>`,
             ...(room.amenities || []).slice(0, 3).map((a) => `<span class="spec-badge">${escapeHTML(a)}</span>`)
@@ -1418,7 +1430,6 @@
       renderRooms();
     }
 
-    // Chuyển tab Đăng nhập / Đăng ký
     const authModal = document.getElementById("authModal");
     const tabLogin = document.getElementById("tabLogin");
     const tabRegister = document.getElementById("tabRegister");
@@ -1447,7 +1458,6 @@
     tabRegister.addEventListener("click", () => switchAuthTab("register"));
     document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.remove("open"));
 
-    // Xử lý đăng ký người cho thuê trọ: Gmail + SĐT + Mật khẩu + Nhập lại mật khẩu giống nhau
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
@@ -1465,8 +1475,7 @@
         return;
       }
 
-      const exists = landlords.some((item) => item.email.toLowerCase() === email);
-      if (exists) {
+      if (landlords.some((item) => item.email.toLowerCase() === email)) {
         showToast("Gmail này đã được đăng ký tài khoản cho thuê.");
         return;
       }
@@ -1486,24 +1495,20 @@
       }
 
       persistLocal();
+      renderLandlordsManagement();
       registerForm.reset();
       switchAuthTab("login");
       document.getElementById("loginIdentifier").value = email;
-      showToast("Đăng ký thành công! Vui lòng chờ Admin duyệt quyền đăng tin hoặc đăng nhập.");
+      showToast("Đăng ký thành công! Tài khoản đang chờ Admin duyệt quyền đăng tin.");
     });
 
-    // Xử lý đăng nhập (Admin 1, Admin 2, hoặc Người cho thuê đã đăng ký)
     loginForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
 
       if (identifier === PRIMARY_ADMIN.username.toLowerCase() && password === PRIMARY_ADMIN.password) {
-        currentSession = {
-          role: "admin1",
-          ownerId: "admin1",
-          accountName: PRIMARY_ADMIN.username
-        };
+        currentSession = { role: "admin1", ownerId: "admin1", accountName: PRIMARY_ADMIN.username };
         persistLocal();
         updateAuthUI();
         loginForm.reset();
@@ -1518,11 +1523,7 @@
         identifier === admin2Config.username.trim().toLowerCase() &&
         password === admin2Config.password
       ) {
-        currentSession = {
-          role: "admin2",
-          ownerId: "admin2",
-          accountName: admin2Config.username
-        };
+        currentSession = { role: "admin2", ownerId: "admin2", accountName: admin2Config.username };
         persistLocal();
         updateAuthUI();
         loginForm.reset();
@@ -1539,17 +1540,16 @@
         currentSession = {
           role: "landlord",
           ownerId: foundLandlord.id,
-          accountName: foundLandlord.email,
-          approved: Boolean(foundLandlord.approved)
+          accountName: foundLandlord.email
         };
         persistLocal();
         updateAuthUI();
         loginForm.reset();
         authModal.classList.remove("open");
         if (foundLandlord.approved) {
-          showToast("Đăng nhập thành công! Bạn có thể đăng phòng cho thuê.");
+          showToast("Đăng nhập thành công! Bạn đã được duyệt quyền đăng phòng.");
         } else {
-          showToast("Tài khoản đang chờ Admin duyệt quyền đăng phòng.");
+          showToast("Tài khoản đang chờ Admin duyệt quyền mới có thể đăng phòng.");
         }
         return;
       }
@@ -1564,7 +1564,6 @@
       showToast("Đã đăng xuất.");
     });
 
-    // Quản lý Admin 2 và danh sách người cho thuê (dành cho Admin 1)
     const accountsModal = document.getElementById("accountsModal");
     manageAccountsBtn.addEventListener("click", () => {
       document.getElementById("admin2User").value = admin2Config.username || "";
@@ -1586,7 +1585,7 @@
         await setDoc(doc(db, "config", "admin2"), admin2Config).catch(() => {});
       }
       persistLocal();
-      showToast(admin2Config.username ? "Đã cập nhật tài khoản Admin 2." : "Đã để trống tài khoản Admin 2.");
+      showToast(admin2Config.username ? "Đã lưu cấu hình Admin 2." : "Đã để trống tài khoản Admin 2.");
     });
 
     function renderLandlordsManagement() {
@@ -1603,11 +1602,13 @@
           <div class="account-card">
             <div>
               <strong style="font-size:0.88rem;">${escapeHTML(item.email)}</strong>
-              <div style="font-size:0.78rem;color:var(--slate-600);">SĐT: ${escapeHTML(item.phone)} • Trạng thái: <strong>${item.approved ? "Đã duyệt đăng tin" : "Chờ duyệt"}</strong></div>
+              <div style="font-size:0.78rem;color:var(--slate-600);">
+                SĐT: ${escapeHTML(item.phone)} • Trạng thái: <strong>${item.approved ? "Đã duyệt quyền" : "Chờ duyệt quyền"}</strong>
+              </div>
             </div>
             <div style="display:flex;gap:6px;">
               <button type="button" class="btn ${item.approved ? "btn-outline" : "btn-success"}" data-toggle-approve="${escapeHTML(item.id)}">
-                ${item.approved ? "Bỏ duyệt" : "Duyệt quyền"}
+                ${item.approved ? "Thu hồi quyền" : "Duyệt quyền"}
               </button>
               <button type="button" class="btn btn-danger" data-delete-landlord="${escapeHTML(item.id)}">Xóa</button>
             </div>
@@ -1629,7 +1630,8 @@
         }
         persistLocal();
         renderLandlordsManagement();
-        showToast("Đã cập nhật trạng thái tài khoản.");
+        renderRooms();
+        showToast(target?.approved ? "Đã duyệt quyền đăng phòng cho tài khoản này." : "Đã thu hồi quyền đăng phòng.");
         return;
       }
 
@@ -1646,11 +1648,10 @@
       }
     });
 
-    // Đăng phòng mới
     const postModal = document.getElementById("postModal");
     openPostModalBtn.addEventListener("click", () => {
       if (!canPostRooms()) {
-        showToast("Tài khoản của bạn chưa có quyền đăng phòng.");
+        showToast("Tài khoản của bạn chưa được Admin duyệt quyền đăng phòng.");
         return;
       }
       postModal.classList.add("open");
@@ -1661,7 +1662,10 @@
 
     document.getElementById("postRoomForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!canPostRooms()) return;
+      if (!canPostRooms()) {
+        showToast("Bạn chưa được duyệt quyền đăng phòng.");
+        return;
+      }
 
       const selectedAmenities = [...document.querySelectorAll("#postAmenitiesGroup input:checked")].map((i) => i.value);
       const newRoom = {
@@ -1698,13 +1702,15 @@
       showToast("Đã đăng phòng mới lên hệ thống!");
     });
 
-    // Tương tác trên thẻ phòng
     roomsGrid.addEventListener("click", async (e) => {
       const delBtn = e.target.closest("[data-delete-id]");
       if (delBtn) {
         const id = delBtn.getAttribute("data-delete-id");
         const target = rooms.find((r) => r.id === id);
-        const allowed = isPrimaryAdmin() || currentSession?.role === "admin2" || (currentSession?.ownerId && target?.ownerId === currentSession.ownerId);
+        const allowed =
+          isPrimaryAdmin() ||
+          currentSession?.role === "admin2" ||
+          (currentSession?.ownerId && target?.ownerId === currentSession.ownerId && isLandlordApproved(currentSession.ownerId));
         if (!allowed) return;
         if (confirm("Xóa tin phòng này?")) {
           rooms = rooms.filter((r) => r.id !== id);
@@ -1736,7 +1742,6 @@
       if (detailBtn) openDetailModal(detailBtn.getAttribute("data-detail-id"));
     });
 
-    // Đồng bộ thời gian thực nếu đã cấu hình Firebase
     if (hasCloud && db) {
       onSnapshot(query(collection(db, "rooms"), orderBy("createdAtMs", "desc")), (snap) => {
         rooms = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -1748,10 +1753,10 @@
         landlords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         persistLocal();
         renderLandlordsManagement();
+        updateAuthUI();
       });
     }
 
-    // Sự kiện bộ lọc & đóng modal
     document.getElementById("filterForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.keyword = document.getElementById("keywordInput").value;
