@@ -16,7 +16,6 @@
       --blue-50: #eff6ff;
       --orange-600: #ea580c;
       --orange-500: #f97316;
-      --orange-100: #ffedd5;
       --orange-50: #fff7ed;
       --slate-900: #0f172a;
       --slate-700: #334155;
@@ -29,6 +28,8 @@
       --white: #ffffff;
       --emerald-600: #059669;
       --emerald-50: #ecfdf5;
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
       --rose-600: #e11d48;
       --rose-50: #fff1f2;
       --radius-sm: 6px;
@@ -61,7 +62,6 @@
       padding: 0 20px;
     }
 
-    /* Top bar kiểu doanh nghiệp BĐS */
     .topbar {
       background: var(--navy-950);
       color: #cbd5e1;
@@ -79,7 +79,6 @@
 
     .topbar strong { color: var(--white); }
 
-    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -135,7 +134,6 @@
       color: var(--slate-700);
       font-size: 0.9rem;
       font-weight: 600;
-      transition: color 0.15s;
     }
 
     .nav-links a:hover { color: var(--orange-600); }
@@ -151,13 +149,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       border-radius: var(--radius-md);
       font-weight: 600;
-      font-size: 0.87rem;
-      padding: 9px 15px;
+      font-size: 0.86rem;
+      padding: 8px 14px;
       border: 1px solid transparent;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .btn-outline {
@@ -188,10 +186,10 @@
     .btn-orange {
       background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
       color: var(--white);
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.24);
     }
 
-    .btn-orange:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn-orange:hover { filter: brightness(1.05); }
 
     .btn-zalo {
       background: #0068ff;
@@ -199,7 +197,12 @@
       text-decoration: none;
     }
 
-    .btn-zalo:hover { filter: brightness(1.07); }
+    .btn-success {
+      background: var(--emerald-600);
+      color: var(--white);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
 
     .btn-danger {
       background: var(--rose-50);
@@ -223,33 +226,29 @@
     .user-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       background: var(--slate-100);
       border: 1px solid var(--slate-200);
-      padding: 4px 10px 4px 5px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-950);
     }
 
-    .user-chip img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
+    .role-pill {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
     }
+
+    .role-admin { background: var(--emerald-50); color: var(--emerald-600); border: 1px solid #a7f3d0; }
+    .role-landlord { background: var(--blue-50); color: var(--blue-600); border: 1px solid #bfdbfe; }
+    .role-pending { background: var(--amber-50); color: var(--amber-700); border: 1px solid #fde68a; }
 
     .hidden { display: none !important; }
 
-    .setup-banner {
-      background: #fef3c7;
-      border-bottom: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 10px 0;
-      font-size: 0.85rem;
-    }
-
-    /* Hero Banner phong cách BĐS cho thuê */
     .hero {
       background:
         linear-gradient(to right, rgba(10, 25, 47, 0.92), rgba(15, 41, 74, 0.78)),
@@ -291,30 +290,11 @@
       max-width: 640px;
     }
 
-    .hero-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-    }
+    .hero-metrics { display: flex; flex-wrap: wrap; gap: 28px; }
+    .metric strong { display: block; font-size: 1.4rem; font-weight: 800; color: var(--white); }
+    .metric span { font-size: 0.82rem; color: #94a3b8; }
 
-    .metric strong {
-      display: block;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--white);
-    }
-
-    .metric span {
-      font-size: 0.82rem;
-      color: #94a3b8;
-    }
-
-    /* Thanh tìm kiếm nổi */
-    .search-box-wrap {
-      margin-top: -48px;
-      position: relative;
-      z-index: 20;
-    }
+    .search-box-wrap { margin-top: -48px; position: relative; z-index: 20; }
 
     .search-box {
       background: var(--white);
@@ -331,8 +311,15 @@
       align-items: end;
     }
 
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 0.79rem; font-weight: 700; color: var(--slate-700); text-transform: uppercase; letter-spacing: 0.02em; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .search-grid .field { margin-bottom: 0; }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
 
     .control {
       width: 100%;
@@ -353,7 +340,6 @@
 
     textarea.control { height: auto; min-height: 84px; padding: 10px 12px; resize: vertical; }
 
-    /* Dải lọc nhanh theo Quận */
     .district-bar {
       margin-top: 16px;
       padding-top: 14px;
@@ -376,7 +362,6 @@
       color: var(--slate-700);
       font-size: 0.82rem;
       font-weight: 600;
-      transition: all 0.15s;
     }
 
     .d-pill:hover, .d-pill.active {
@@ -385,7 +370,6 @@
       color: var(--white);
     }
 
-    /* Danh sách phòng */
     .catalog { padding: 38px 0 64px; }
 
     .catalog-head {
@@ -397,12 +381,7 @@
       margin-bottom: 24px;
     }
 
-    .catalog-head h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--navy-950);
-    }
-
+    .catalog-head h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy-950); }
     .catalog-head p { font-size: 0.88rem; color: var(--slate-500); margin-top: 2px; }
 
     .rooms-grid {
@@ -422,27 +401,10 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .room-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
+    .room-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 
-    .room-thumb {
-      position: relative;
-      height: 210px;
-      background: var(--slate-200);
-      overflow: hidden;
-    }
-
-    .room-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .room-card:hover .room-thumb img { transform: scale(1.04); }
+    .room-thumb { position: relative; height: 210px; background: var(--slate-200); overflow: hidden; }
+    .room-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .room-tags {
       position: absolute;
@@ -459,7 +421,6 @@
       padding: 4px 10px;
       border-radius: var(--radius-sm);
       text-transform: uppercase;
-      letter-spacing: 0.02em;
     }
 
     .tag-navy { background: var(--navy-900); color: var(--white); }
@@ -479,26 +440,12 @@
       display: grid;
       place-items: center;
       font-size: 1.05rem;
-      box-shadow: var(--shadow-sm);
     }
 
     .fav-btn.active { background: var(--rose-50); color: var(--rose-600); }
 
-    .room-content {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .room-district {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--orange-600);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
+    .room-content { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+    .room-district { font-size: 0.78rem; font-weight: 700; color: var(--orange-600); text-transform: uppercase; margin-bottom: 4px; }
     .room-title {
       font-size: 1.04rem;
       font-weight: 700;
@@ -520,13 +467,7 @@
       overflow: hidden;
     }
 
-    .room-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
+    .room-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .spec-badge {
       font-size: 0.76rem;
       font-weight: 500;
@@ -546,19 +487,9 @@
       gap: 8px;
     }
 
-    .price-tag {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--navy-900);
-    }
+    .price-tag { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); }
+    .price-tag span { font-size: 0.78rem; font-weight: 500; color: var(--slate-500); }
 
-    .price-tag span {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--slate-500);
-    }
-
-    /* Cam kết dịch vụ kiểu Neway Home */
     .trust-section {
       background: var(--white);
       border-top: 1px solid var(--slate-200);
@@ -566,26 +497,14 @@
       padding: 48px 0;
     }
 
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .trust-card {
       background: var(--slate-50);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-lg);
       padding: 22px;
     }
-
-    .trust-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 8px;
-    }
-
+    .trust-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy-900); margin-bottom: 8px; }
     .trust-card p { font-size: 0.88rem; color: var(--slate-600); }
 
     .empty-state {
@@ -597,10 +516,6 @@
       text-align: center;
     }
 
-    .empty-state h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
-    .empty-state p { color: var(--slate-500); font-size: 0.9rem; margin-bottom: 16px; }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -654,6 +569,32 @@
 
     .modal-body { padding: 22px; }
 
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    .auth-tab.active {
+      background: var(--white);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+
     .detail-img {
       width: 100%;
       height: 280px;
@@ -692,8 +633,8 @@
       margin-bottom: 18px;
     }
 
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
     .check-group { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
     .check-pill {
@@ -708,15 +649,17 @@
       cursor: pointer;
     }
 
-    .admin-row {
+    .account-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--slate-50);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      border: 1px solid var(--slate-200);
-      border-radius: var(--radius-md);
-      margin-bottom: 8px;
-      background: var(--slate-50);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .toast-wrap {
@@ -767,21 +710,13 @@
   </style>
 </head>
 <body>
-  <div class="setup-banner hidden" id="setupBanner">
-    <div class="container">
-      <strong>Chưa kết nối Firebase:</strong> Hãy dán <code>firebaseConfig</code> và điền Gmail của bạn vào <code>SUPER_ADMIN_EMAILS</code> trong <code>index.html</code> để bật đăng nhập Google và quản lý phòng trực tuyến.
-    </div>
-  </div>
-
-  <!-- Top bar -->
   <div class="topbar">
     <div class="container topbar-inner">
       <div>Hệ thống cho thuê phòng trọ &amp; căn hộ dịch vụ chính chủ tại TP.HCM</div>
-      <div>Hỗ trợ xem phòng miễn phí: <strong>0909 000 000</strong> (Zalo / Call)</div>
+      <div>Hỗ trợ xem phòng: <strong>0909 000 000</strong> (Zalo / Call)</div>
     </div>
   </div>
 
-  <!-- Navbar -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#top" class="brand" id="brandHomeBtn">
@@ -799,28 +734,34 @@
           ♥ Đã lưu <span class="badge-count" id="savedCountBadge">0</span>
         </button>
 
-        <button type="button" class="btn btn-outline hidden" id="manageAdminsBtn">
-          ⚙ Cấp quyền
-        </button>
-
+        <!-- Nút chỉ hiện khi tài khoản có quyền đăng phòng (Admin 1, Admin 2, hoặc Chủ trọ đã được duyệt) -->
         <button type="button" class="btn btn-orange hidden" id="openPostModalBtn">
           + Đăng phòng mới
         </button>
 
-        <button type="button" class="btn btn-navy" id="googleLoginBtn">
-          Đăng nhập Google
+        <!-- Nút quản lý tài khoản chỉ hiện khi đăng nhập bằng Admin 1 (vinh270907) -->
+        <button type="button" class="btn btn-outline hidden" id="manageAccountsBtn">
+          ⚙ Quản lý tài khoản
         </button>
 
-        <div class="user-chip hidden" id="userProfileChip">
-          <img id="userAvatar" src="" alt="Avatar" />
-          <span id="userDisplayName">Admin</span>
-          <button type="button" id="logoutBtn" style="border:none;background:none;color:var(--rose-600);font-weight:700;font-size:0.78rem;margin-left:4px;">Thoát</button>
+        <!-- Khi chưa đăng nhập -->
+        <button type="button" class="btn btn-outline" id="openRegisterBtn">
+          Đăng ký cho thuê
+        </button>
+        <button type="button" class="btn btn-navy" id="openLoginBtn">
+          Đăng nhập
+        </button>
+
+        <!-- Khi đã đăng nhập -->
+        <div class="user-chip hidden" id="userChip">
+          <span id="userLabel">Tài khoản</span>
+          <span class="role-pill" id="userRolePill">Vai trò</span>
+          <button type="button" id="logoutBtn" style="border:none;background:none;color:var(--rose-600);font-weight:700;font-size:0.78rem;">Thoát</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-content">
@@ -847,13 +788,12 @@
     </div>
   </section>
 
-  <!-- Search Box -->
   <div class="container search-box-wrap">
     <form class="search-box" id="filterForm">
       <div class="search-grid">
         <div class="field">
-          <label for="keywordInput">Tìm theo đường, tòa nhà, từ khóa</label>
-          <input type="text" id="keywordInput" class="control" placeholder="VD: Nguyễn Thị Thập, Xô Viết Nghệ Tĩnh, ban công..." />
+          <label for="keywordInput">Tìm theo đường, mã phòng, từ khóa</label>
+          <input type="text" id="keywordInput" class="control" placeholder="VD: Nguyễn Thị Thập, TX-Q701, ban công..." />
         </div>
 
         <div class="field">
@@ -892,7 +832,7 @@
           </select>
         </div>
 
-        <button type="submit" class="btn btn-orange" style="height: 44px; padding: 0 22px;">
+        <button type="submit" class="btn btn-orange" style="height:44px;padding:0 22px;">
           Tìm phòng
         </button>
       </div>
@@ -914,12 +854,11 @@
     </form>
   </div>
 
-  <!-- Danh sách phòng -->
   <main class="container catalog" id="danh-sach">
     <div class="catalog-head">
       <div>
         <h2 id="catalogHeading">Phòng &amp; Căn hộ đang mở thuê</h2>
-        <p id="catalogSubheading">Đang tải dữ liệu phòng mới nhất...</p>
+        <p id="catalogSubheading">Đang tải danh sách phòng...</p>
       </div>
 
       <div style="display:flex;align-items:center;gap:8px;">
@@ -936,7 +875,6 @@
     <div class="rooms-grid" id="roomsGrid"></div>
   </main>
 
-  <!-- Cam kết dịch vụ -->
   <section class="trust-section" id="cam-ket">
     <div class="container">
       <div class="trust-grid">
@@ -956,6 +894,56 @@
     </div>
   </section>
 
+  <!-- Modal Đăng nhập & Đăng ký tài khoản -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Tài khoản hệ thống TrọXinh</h3>
+        <button type="button" class="close-btn" id="closeAuthModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLogin">Đăng nhập</button>
+          <button type="button" class="auth-tab" id="tabRegister">Đăng ký cho thuê</button>
+        </div>
+
+        <!-- Form Đăng nhập -->
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginIdentifier">Tên đăng nhập hoặc Gmail *</label>
+            <input type="text" id="loginIdentifier" class="control" required placeholder="Nhập tài khoản hoặc Gmail" />
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="loginPassword">Mật khẩu *</label>
+            <input type="password" id="loginPassword" class="control" required placeholder="Nhập mật khẩu" />
+          </div>
+          <button type="submit" class="btn btn-navy" style="width:100%;height:44px;">Đăng nhập</button>
+        </form>
+
+        <!-- Form Đăng ký người cho thuê trọ: Gmail + SĐT + Mật khẩu + Nhập lại mật khẩu -->
+        <form id="registerForm" class="hidden">
+          <div class="field">
+            <label for="regEmail">Gmail *</label>
+            <input type="email" id="regEmail" class="control" required placeholder="tenban@gmail.com" />
+          </div>
+          <div class="field">
+            <label for="regPhone">Số điện thoại *</label>
+            <input type="tel" id="regPhone" class="control" required pattern="[0-9+\-\s]{9,15}" placeholder="0909123456" />
+          </div>
+          <div class="field">
+            <label for="regPassword">Mật khẩu *</label>
+            <input type="password" id="regPassword" class="control" required minlength="6" placeholder="Ít nhất 6 ký tự" />
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="regConfirmPassword">Nhập lại mật khẩu *</label>
+            <input type="password" id="regConfirmPassword" class="control" required minlength="6" placeholder="Nhập lại mật khẩu giống ở trên" />
+          </div>
+          <button type="submit" class="btn btn-orange" style="width:100%;height:44px;">Tạo tài khoản cho thuê</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Chi tiết phòng -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-card">
@@ -967,7 +955,7 @@
     </div>
   </div>
 
-  <!-- Modal Đăng phòng (Chỉ Admin) -->
+  <!-- Modal Đăng phòng mới -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1004,7 +992,7 @@
             </div>
           </div>
 
-          <div class="field" style="margin-bottom:12px;">
+          <div class="field">
             <label for="postTitle">Tiêu đề tin đăng *</label>
             <input type="text" id="postTitle" class="control" required placeholder="VD: Studio ban công thoáng mát full nội thất gần Lotte Mart Q7" />
           </div>
@@ -1024,19 +1012,19 @@
             </div>
           </div>
 
-          <div class="field" style="margin-bottom:12px;">
+          <div class="field">
             <label for="postAddress">Địa chỉ chi tiết *</label>
             <input type="text" id="postAddress" class="control" required placeholder="VD: Đường số 15, P. Tân Quy, Quận 7, TP.HCM" />
           </div>
 
-          <div class="field" style="margin-bottom:12px;">
+          <div class="field">
             <label for="postImage">Link ảnh phòng (URL ảnh)</label>
             <input type="url" id="postImage" class="control" placeholder="https://..." />
           </div>
 
           <div class="form-grid-3">
             <div class="field">
-              <label for="postHost">Tên người phụ trách *</label>
+              <label for="postHost">Tên người liên hệ *</label>
               <input type="text" id="postHost" class="control" required placeholder="Phúc Vinh" />
             </div>
             <div class="field">
@@ -1086,22 +1074,33 @@
     </div>
   </div>
 
-  <!-- Modal Cấp quyền đăng tin -->
-  <div class="modal-backdrop" id="adminsModal">
-    <div class="modal-card" style="max-width: 520px;">
+  <!-- Modal Quản lý tài khoản (Admin 2 & Người cho thuê trọ) -->
+  <div class="modal-backdrop" id="accountsModal">
+    <div class="modal-card" style="max-width:620px;">
       <div class="modal-header">
-        <h3>Tài khoản Google có quyền đăng phòng</h3>
-        <button type="button" class="close-btn" id="closeAdminsModal">✕</button>
+        <h3>Quản lý Admin 2 &amp; Người cho thuê trọ</h3>
+        <button type="button" class="close-btn" id="closeAccountsModal">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.86rem;color:var(--slate-600);margin-bottom:14px;">
-          Chỉ các địa chỉ Gmail bên dưới mới có quyền đăng phòng mới hoặc xóa bài trên hệ thống.
-        </p>
-        <form id="addAdminForm" style="display:flex;gap:8px;margin-bottom:16px;">
-          <input type="email" id="newAdminEmail" class="control" required placeholder="nhap-gmail-nguoi-duoc-chon@gmail.com" />
-          <button type="submit" class="btn btn-navy" style="white-space:nowrap;">Thêm quyền</button>
+        <h4 style="font-size:0.95rem;font-weight:800;margin-bottom:8px;color:var(--navy-950);">Thiết lập tài khoản Admin 2 (đang để trống)</h4>
+        <form id="admin2Form" class="form-grid-2" style="margin-bottom:18px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="admin2User">Tên đăng nhập / Gmail Admin 2</label>
+            <input type="text" id="admin2User" class="control" placeholder="Để trống nếu chưa dùng" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="admin2Pass">Mật khẩu Admin 2</label>
+            <input type="password" id="admin2Pass" class="control" placeholder="Nhập mật khẩu cho Admin 2" />
+          </div>
+          <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-navy">Lưu cấu hình Admin 2</button>
+          </div>
         </form>
-        <div id="adminsListContainer"></div>
+
+        <hr style="border:none;border-top:1px solid var(--slate-200);margin:14px 0;" />
+
+        <h4 style="font-size:0.95rem;font-weight:800;margin-bottom:10px;color:var(--navy-950);">Danh sách người cho thuê trọ đã đăng ký</h4>
+        <div id="landlordsListContainer"></div>
       </div>
     </div>
   </div>
@@ -1118,17 +1117,11 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
       getFirestore,
       collection,
       addDoc,
       deleteDoc,
+      updateDoc,
       doc,
       setDoc,
       onSnapshot,
@@ -1137,7 +1130,7 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // <--- DÁN FIREBASE CONFIG CỦA BẠN VÀO ĐÂY --->
+    // Nếu muốn đồng bộ dữ liệu trên mọi thiết bị qua đám mây, dán firebaseConfig thật vào đây:
     const firebaseConfig = {
       apiKey: "PASTE_API_KEY_HERE",
       authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
@@ -1147,17 +1140,32 @@
       appId: "PASTE_APP_ID"
     };
 
-    // Điền Gmail chính của bạn (viết thường)
-    const SUPER_ADMIN_EMAILS = [
-      "emailcuaban@gmail.com"
-    ].map((e) => e.trim().toLowerCase());
+    // Tài khoản Admin chính của bạn
+    const PRIMARY_ADMIN = {
+      username: "vinh270907",
+      password: "vinh1234"
+    };
 
-    const SAVED_KEY = "troxinh_saved_ids_v3";
-    let savedIds = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
-    let rooms = [];
-    let allowedAdmins = new Set(SUPER_ADMIN_EMAILS);
-    let currentUser = null;
-    let isAuthorizedAdmin = false;
+    // Slot Admin 2 để trống mặc định (bạn có thể điền sẵn hoặc cấu hình trong phần Quản lý tài khoản)
+    const INITIAL_ADMIN_2 = {
+      username: "",
+      password: ""
+    };
+
+    const LS_ROOMS = "troxinh_v4_rooms";
+    const LS_SAVED = "troxinh_v4_saved";
+    const LS_LANDLORDS = "troxinh_v4_landlords";
+    const LS_ADMIN2 = "troxinh_v4_admin2";
+    const LS_SESSION = "troxinh_v4_session";
+
+    const hasCloud = Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE_"));
+    const db = hasCloud ? getFirestore(initializeApp(firebaseConfig)) : null;
+
+    let rooms = JSON.parse(localStorage.getItem(LS_ROOMS) || "[]");
+    let savedIds = new Set(JSON.parse(localStorage.getItem(LS_SAVED) || "[]"));
+    let landlords = JSON.parse(localStorage.getItem(LS_LANDLORDS) || "[]");
+    let admin2Config = JSON.parse(localStorage.getItem(LS_ADMIN2) || JSON.stringify(INITIAL_ADMIN_2));
+    let currentSession = JSON.parse(localStorage.getItem(LS_SESSION) || "null");
 
     const state = {
       keyword: "",
@@ -1175,12 +1183,13 @@
     const catalogHeading = document.getElementById("catalogHeading");
     const catalogSubheading = document.getElementById("catalogSubheading");
 
-    const googleLoginBtn = document.getElementById("googleLoginBtn");
-    const userProfileChip = document.getElementById("userProfileChip");
-    const userAvatar = document.getElementById("userAvatar");
-    const userDisplayName = document.getElementById("userDisplayName");
     const openPostModalBtn = document.getElementById("openPostModalBtn");
-    const manageAdminsBtn = document.getElementById("manageAdminsBtn");
+    const manageAccountsBtn = document.getElementById("manageAccountsBtn");
+    const openRegisterBtn = document.getElementById("openRegisterBtn");
+    const openLoginBtn = document.getElementById("openLoginBtn");
+    const userChip = document.getElementById("userChip");
+    const userLabel = document.getElementById("userLabel");
+    const userRolePill = document.getElementById("userRolePill");
 
     function showToast(msg) {
       const wrap = document.getElementById("toastWrap");
@@ -1203,32 +1212,65 @@
       return Number(amount).toLocaleString("vi-VN") + "đ";
     }
 
-    function updateAuthUI() {
-      const email = currentUser?.email?.toLowerCase() || "";
-      isAuthorizedAdmin = Boolean(email && (SUPER_ADMIN_EMAILS.includes(email) || allowedAdmins.has(email)));
-
-      if (!currentUser) {
-        googleLoginBtn.classList.remove("hidden");
-        userProfileChip.classList.add("hidden");
-        openPostModalBtn.classList.add("hidden");
-        manageAdminsBtn.classList.add("hidden");
+    function persistLocal() {
+      localStorage.setItem(LS_ROOMS, JSON.stringify(rooms));
+      localStorage.setItem(LS_SAVED, JSON.stringify([...savedIds]));
+      localStorage.setItem(LS_LANDLORDS, JSON.stringify(landlords));
+      localStorage.setItem(LS_ADMIN2, JSON.stringify(admin2Config));
+      if (currentSession) {
+        localStorage.setItem(LS_SESSION, JSON.stringify(currentSession));
       } else {
-        googleLoginBtn.classList.add("hidden");
-        userProfileChip.classList.remove("hidden");
-        userAvatar.src = currentUser.photoURL || "https://ui-avatars.com/api/?name=" + encodeURIComponent(currentUser.displayName || "U");
-        userDisplayName.textContent = currentUser.displayName || email;
+        localStorage.removeItem(LS_SESSION);
+      }
+    }
 
-        openPostModalBtn.classList.toggle("hidden", !isAuthorizedAdmin);
-        manageAdminsBtn.classList.toggle("hidden", !isAuthorizedAdmin);
+    function canPostRooms() {
+      if (!currentSession) return false;
+      if (currentSession.role === "admin1" || currentSession.role === "admin2") return true;
+      if (currentSession.role === "landlord" && currentSession.approved === true) return true;
+      return false;
+    }
+
+    function isPrimaryAdmin() {
+      return currentSession?.role === "admin1";
+    }
+
+    function updateAuthUI() {
+      if (!currentSession) {
+        openLoginBtn.classList.remove("hidden");
+        openRegisterBtn.classList.remove("hidden");
+        userChip.classList.add("hidden");
+        openPostModalBtn.classList.add("hidden");
+        manageAccountsBtn.classList.add("hidden");
+      } else {
+        openLoginBtn.classList.add("hidden");
+        openRegisterBtn.classList.add("hidden");
+        userChip.classList.remove("hidden");
+        userLabel.textContent = currentSession.accountName;
+
+        if (currentSession.role === "admin1" || currentSession.role === "admin2") {
+          userRolePill.textContent = currentSession.role === "admin1" ? "Admin chính" : "Admin 2";
+          userRolePill.className = "role-pill role-admin";
+        } else if (currentSession.approved) {
+          userRolePill.textContent = "Người cho thuê";
+          userRolePill.className = "role-pill role-landlord";
+        } else {
+          userRolePill.textContent = "Chờ duyệt";
+          userRolePill.className = "role-pill role-pending";
+        }
+
+        openPostModalBtn.classList.toggle("hidden", !canPostRooms());
+        manageAccountsBtn.classList.toggle("hidden", !isPrimaryAdmin());
       }
 
       renderRooms();
+      renderLandlordsManagement();
     }
 
     function updateSavedUI() {
       savedCountBadge.textContent = String(savedIds.size);
       savedFilterBtn.classList.toggle("active-tab", state.onlySaved);
-      localStorage.setItem(SAVED_KEY, JSON.stringify([...savedIds]));
+      persistLocal();
     }
 
     function getFilteredRooms() {
@@ -1274,7 +1316,7 @@
         roomsGrid.innerHTML = `
           <div class="empty-state">
             <h3>Chưa có phòng phù hợp</h3>
-            <p>${rooms.length === 0 ? "Hiện chưa có phòng nào được đăng lên hệ thống." : "Hãy thử chọn quận khác hoặc đặt lại bộ lọc tìm kiếm."}</p>
+            <p>${rooms.length === 0 ? "Hiện chưa có phòng nào được đăng lên hệ thống." : "Hãy thử chọn khu vực khác hoặc đặt lại bộ lọc tìm kiếm."}</p>
             ${rooms.length > 0 ? `<button type="button" class="btn btn-navy" id="emptyResetBtn">Xem tất cả phòng</button>` : ""}
           </div>
         `;
@@ -1286,6 +1328,7 @@
       roomsGrid.innerHTML = filtered
         .map((room) => {
           const isSaved = savedIds.has(room.id);
+          const canDeleteThis = isPrimaryAdmin() || currentSession?.role === "admin2" || (currentSession?.ownerId && room.ownerId === currentSession.ownerId);
           const specs = [
             `<span class="spec-badge">📐 ${escapeHTML(room.area)} m²</span>`,
             ...(room.amenities || []).slice(0, 3).map((a) => `<span class="spec-badge">${escapeHTML(a)}</span>`)
@@ -1312,7 +1355,7 @@
                 <div class="room-bottom">
                   <div class="price-tag">${formatVND(room.price)}<span>/tháng</span></div>
                   <div style="display:flex;gap:6px;align-items:center;">
-                    ${isAuthorizedAdmin ? `<button type="button" class="btn btn-danger" data-delete-id="${escapeHTML(room.id)}">Xóa</button>` : ""}
+                    ${canDeleteThis ? `<button type="button" class="btn btn-danger" data-delete-id="${escapeHTML(room.id)}">Xóa</button>` : ""}
                     <button type="button" class="btn btn-navy" data-detail-id="${escapeHTML(room.id)}">Xem chi tiết</button>
                   </div>
                 </div>
@@ -1326,12 +1369,9 @@
     function openDetailModal(roomId) {
       const room = rooms.find((r) => r.id === roomId);
       if (!room) return;
-
       const cleanPhone = String(room.phone || "").replace(/\D/g, "");
       document.getElementById("detailTitle").textContent = `${room.code ? `[${room.code}] ` : ""}${room.title}`;
-
-      const body = document.getElementById("detailModalBody");
-      body.innerHTML = `
+      document.getElementById("detailModalBody").innerHTML = `
         <img src="${escapeHTML(room.image || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80")}" class="detail-img" alt="${escapeHTML(room.title)}" />
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
           <div class="price-tag" style="font-size:1.35rem;">${formatVND(room.price)}<span>/tháng</span></div>
@@ -1341,18 +1381,15 @@
         </div>
         <p style="font-size:0.92rem;color:var(--slate-700);margin-bottom:12px;">📍 <strong>Địa chỉ:</strong> ${escapeHTML(room.address)}</p>
         <p style="font-size:0.93rem;color:var(--slate-600);margin-bottom:14px;">${escapeHTML(room.description || "")}</p>
-
         <div class="bills-grid">
           <div class="bill-item"><span>Giá điện</span><strong>${escapeHTML(room.electric || "3.800đ/kWh")}</strong></div>
           <div class="bill-item"><span>Giá nước</span><strong>${escapeHTML(room.water || "100.000đ/người")}</strong></div>
           <div class="bill-item"><span>Gửi xe</span><strong>${escapeHTML(room.parking || "150.000đ/xe")}</strong></div>
           <div class="bill-item"><span>Wifi / Rác</span><strong>Miễn phí</strong></div>
         </div>
-
         <div class="room-specs" style="margin-bottom:18px;">
           ${(room.amenities || []).map((a) => `<span class="spec-badge">✓ ${escapeHTML(a)}</span>`).join("")}
         </div>
-
         <div class="cta-contact-box">
           <div>
             <div style="font-size:0.78rem;color:var(--blue-600);font-weight:700;">Tư vấn &amp; Đặt lịch xem phòng</div>
@@ -1364,7 +1401,6 @@
           </div>
         </div>
       `;
-
       document.getElementById("detailModal").classList.add("open");
     }
 
@@ -1374,7 +1410,6 @@
       state.priceRange = "all";
       state.type = "all";
       state.onlySaved = false;
-
       document.getElementById("keywordInput").value = "";
       document.getElementById("districtSelect").value = "";
       document.getElementById("priceSelect").value = "all";
@@ -1383,170 +1418,340 @@
       renderRooms();
     }
 
-    // Kết nối Firebase
-    const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE_");
-    if (!isConfigured) {
-      document.getElementById("setupBanner").classList.remove("hidden");
-      catalogSubheading.textContent = "Chưa kết nối Firebase (xem thông báo phía trên).";
-    } else {
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      const provider = new GoogleAuthProvider();
+    // Chuyển tab Đăng nhập / Đăng ký
+    const authModal = document.getElementById("authModal");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
 
-      onAuthStateChanged(auth, (user) => {
-        currentUser = user;
+    function switchAuthTab(mode) {
+      const isLogin = mode === "login";
+      tabLogin.classList.toggle("active", isLogin);
+      tabRegister.classList.toggle("active", !isLogin);
+      loginForm.classList.toggle("hidden", !isLogin);
+      registerForm.classList.toggle("hidden", isLogin);
+    }
+
+    openLoginBtn.addEventListener("click", () => {
+      switchAuthTab("login");
+      authModal.classList.add("open");
+    });
+
+    openRegisterBtn.addEventListener("click", () => {
+      switchAuthTab("register");
+      authModal.classList.add("open");
+    });
+
+    tabLogin.addEventListener("click", () => switchAuthTab("login"));
+    tabRegister.addEventListener("click", () => switchAuthTab("register"));
+    document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.remove("open"));
+
+    // Xử lý đăng ký người cho thuê trọ: Gmail + SĐT + Mật khẩu + Nhập lại mật khẩu giống nhau
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("regPhone").value.trim();
+      const pass = document.getElementById("regPassword").value;
+      const confirmPass = document.getElementById("regConfirmPassword").value;
+
+      if (pass !== confirmPass) {
+        showToast("Mật khẩu và Nhập lại mật khẩu không giống nhau!");
+        return;
+      }
+
+      if (email === PRIMARY_ADMIN.username.toLowerCase() || (admin2Config.username && email === admin2Config.username.toLowerCase())) {
+        showToast("Tài khoản này trùng với tài khoản quản trị hệ thống.");
+        return;
+      }
+
+      const exists = landlords.some((item) => item.email.toLowerCase() === email);
+      if (exists) {
+        showToast("Gmail này đã được đăng ký tài khoản cho thuê.");
+        return;
+      }
+
+      const newLandlord = {
+        id: "landlord-" + Date.now(),
+        email,
+        phone,
+        password: pass,
+        approved: false,
+        createdAt: new Date().toISOString()
+      };
+
+      landlords = [newLandlord, ...landlords];
+      if (hasCloud && db) {
+        await setDoc(doc(db, "landlords", newLandlord.id), newLandlord).catch(() => {});
+      }
+
+      persistLocal();
+      registerForm.reset();
+      switchAuthTab("login");
+      document.getElementById("loginIdentifier").value = email;
+      showToast("Đăng ký thành công! Vui lòng chờ Admin duyệt quyền đăng tin hoặc đăng nhập.");
+    });
+
+    // Xử lý đăng nhập (Admin 1, Admin 2, hoặc Người cho thuê đã đăng ký)
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (identifier === PRIMARY_ADMIN.username.toLowerCase() && password === PRIMARY_ADMIN.password) {
+        currentSession = {
+          role: "admin1",
+          ownerId: "admin1",
+          accountName: PRIMARY_ADMIN.username
+        };
+        persistLocal();
         updateAuthUI();
-      });
+        loginForm.reset();
+        authModal.classList.remove("open");
+        showToast("Đăng nhập tài khoản Admin chính thành công!");
+        return;
+      }
 
-      googleLoginBtn.addEventListener("click", async () => {
-        try {
-          const res = await signInWithPopup(auth, provider);
-          const mail = res.user.email?.toLowerCase();
-          if (SUPER_ADMIN_EMAILS.includes(mail) || allowedAdmins.has(mail)) {
-            showToast("Đăng nhập thành công với quyền Quản trị!");
-          } else {
-            showToast("Tài khoản này chỉ có quyền khách xem.");
-          }
-        } catch (err) {
-          showToast("Lỗi đăng nhập: " + err.message);
+      if (
+        admin2Config.username &&
+        admin2Config.password &&
+        identifier === admin2Config.username.trim().toLowerCase() &&
+        password === admin2Config.password
+      ) {
+        currentSession = {
+          role: "admin2",
+          ownerId: "admin2",
+          accountName: admin2Config.username
+        };
+        persistLocal();
+        updateAuthUI();
+        loginForm.reset();
+        authModal.classList.remove("open");
+        showToast("Đăng nhập tài khoản Admin 2 thành công!");
+        return;
+      }
+
+      const foundLandlord = landlords.find(
+        (item) => item.email.toLowerCase() === identifier && item.password === password
+      );
+
+      if (foundLandlord) {
+        currentSession = {
+          role: "landlord",
+          ownerId: foundLandlord.id,
+          accountName: foundLandlord.email,
+          approved: Boolean(foundLandlord.approved)
+        };
+        persistLocal();
+        updateAuthUI();
+        loginForm.reset();
+        authModal.classList.remove("open");
+        if (foundLandlord.approved) {
+          showToast("Đăng nhập thành công! Bạn có thể đăng phòng cho thuê.");
+        } else {
+          showToast("Tài khoản đang chờ Admin duyệt quyền đăng phòng.");
         }
-      });
+        return;
+      }
 
-      document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+      showToast("Sai tài khoản/Gmail hoặc mật khẩu.");
+    });
 
-      const roomsQuery = query(collection(db, "rooms"), orderBy("createdAt", "desc"));
-      onSnapshot(roomsQuery, (snapshot) => {
-        rooms = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentSession = null;
+      persistLocal();
+      updateAuthUI();
+      showToast("Đã đăng xuất.");
+    });
+
+    // Quản lý Admin 2 và danh sách người cho thuê (dành cho Admin 1)
+    const accountsModal = document.getElementById("accountsModal");
+    manageAccountsBtn.addEventListener("click", () => {
+      document.getElementById("admin2User").value = admin2Config.username || "";
+      document.getElementById("admin2Pass").value = admin2Config.password || "";
+      renderLandlordsManagement();
+      accountsModal.classList.add("open");
+    });
+
+    document.getElementById("closeAccountsModal").addEventListener("click", () => accountsModal.classList.remove("open"));
+
+    document.getElementById("admin2Form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isPrimaryAdmin()) return;
+      admin2Config = {
+        username: document.getElementById("admin2User").value.trim(),
+        password: document.getElementById("admin2Pass").value
+      };
+      if (hasCloud && db) {
+        await setDoc(doc(db, "config", "admin2"), admin2Config).catch(() => {});
+      }
+      persistLocal();
+      showToast(admin2Config.username ? "Đã cập nhật tài khoản Admin 2." : "Đã để trống tài khoản Admin 2.");
+    });
+
+    function renderLandlordsManagement() {
+      const box = document.getElementById("landlordsListContainer");
+      if (!box) return;
+      if (!landlords.length) {
+        box.innerHTML = `<p style="font-size:0.86rem;color:var(--slate-500);">Chưa có tài khoản người cho thuê nào đăng ký.</p>`;
+        return;
+      }
+
+      box.innerHTML = landlords
+        .map(
+          (item) => `
+          <div class="account-card">
+            <div>
+              <strong style="font-size:0.88rem;">${escapeHTML(item.email)}</strong>
+              <div style="font-size:0.78rem;color:var(--slate-600);">SĐT: ${escapeHTML(item.phone)} • Trạng thái: <strong>${item.approved ? "Đã duyệt đăng tin" : "Chờ duyệt"}</strong></div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn ${item.approved ? "btn-outline" : "btn-success"}" data-toggle-approve="${escapeHTML(item.id)}">
+                ${item.approved ? "Bỏ duyệt" : "Duyệt quyền"}
+              </button>
+              <button type="button" class="btn btn-danger" data-delete-landlord="${escapeHTML(item.id)}">Xóa</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("landlordsListContainer").addEventListener("click", async (e) => {
+      if (!isPrimaryAdmin()) return;
+      const approveBtn = e.target.closest("[data-toggle-approve]");
+      if (approveBtn) {
+        const id = approveBtn.getAttribute("data-toggle-approve");
+        landlords = landlords.map((item) => (item.id === id ? { ...item, approved: !item.approved } : item));
+        const target = landlords.find((item) => item.id === id);
+        if (hasCloud && db && target) {
+          await updateDoc(doc(db, "landlords", id), { approved: target.approved }).catch(() => {});
+        }
+        persistLocal();
+        renderLandlordsManagement();
+        showToast("Đã cập nhật trạng thái tài khoản.");
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-delete-landlord]");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-delete-landlord");
+        landlords = landlords.filter((item) => item.id !== id);
+        if (hasCloud && db) {
+          await deleteDoc(doc(db, "landlords", id)).catch(() => {});
+        }
+        persistLocal();
+        renderLandlordsManagement();
+        showToast("Đã xóa tài khoản.");
+      }
+    });
+
+    // Đăng phòng mới
+    const postModal = document.getElementById("postModal");
+    openPostModalBtn.addEventListener("click", () => {
+      if (!canPostRooms()) {
+        showToast("Tài khoản của bạn chưa có quyền đăng phòng.");
+        return;
+      }
+      postModal.classList.add("open");
+    });
+
+    document.getElementById("closePostModal").addEventListener("click", () => postModal.classList.remove("open"));
+    document.getElementById("cancelPostBtn").addEventListener("click", () => postModal.classList.remove("open"));
+
+    document.getElementById("postRoomForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!canPostRooms()) return;
+
+      const selectedAmenities = [...document.querySelectorAll("#postAmenitiesGroup input:checked")].map((i) => i.value);
+      const newRoom = {
+        id: "room-" + Date.now(),
+        code: document.getElementById("postCode").value.trim().toUpperCase(),
+        type: document.getElementById("postType").value,
+        district: document.getElementById("postDistrict").value,
+        title: document.getElementById("postTitle").value.trim(),
+        price: Number(document.getElementById("postPrice").value),
+        area: Number(document.getElementById("postArea").value),
+        deposit: document.getElementById("postDeposit").value.trim() || "1 tháng",
+        address: document.getElementById("postAddress").value.trim(),
+        image: document.getElementById("postImage").value.trim() || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+        host: document.getElementById("postHost").value.trim(),
+        phone: document.getElementById("postPhone").value.trim(),
+        parking: document.getElementById("postParking").value.trim() || "150.000đ/xe",
+        electric: document.getElementById("postElec").value.trim() || "3.800đ/kWh",
+        water: document.getElementById("postWater").value.trim() || "100.000đ/người",
+        amenities: selectedAmenities,
+        description: document.getElementById("postDesc").value.trim(),
+        ownerId: currentSession.ownerId,
+        createdAtMs: Date.now()
+      };
+
+      rooms = [newRoom, ...rooms];
+      if (hasCloud && db) {
+        await setDoc(doc(db, "rooms", newRoom.id), { ...newRoom, createdAt: serverTimestamp() }).catch(() => {});
+      }
+
+      persistLocal();
+      e.target.reset();
+      postModal.classList.remove("open");
+      renderRooms();
+      showToast("Đã đăng phòng mới lên hệ thống!");
+    });
+
+    // Tương tác trên thẻ phòng
+    roomsGrid.addEventListener("click", async (e) => {
+      const delBtn = e.target.closest("[data-delete-id]");
+      if (delBtn) {
+        const id = delBtn.getAttribute("data-delete-id");
+        const target = rooms.find((r) => r.id === id);
+        const allowed = isPrimaryAdmin() || currentSession?.role === "admin2" || (currentSession?.ownerId && target?.ownerId === currentSession.ownerId);
+        if (!allowed) return;
+        if (confirm("Xóa tin phòng này?")) {
+          rooms = rooms.filter((r) => r.id !== id);
+          if (hasCloud && db) {
+            await deleteDoc(doc(db, "rooms", id)).catch(() => {});
+          }
+          persistLocal();
+          renderRooms();
+          showToast("Đã xóa tin phòng.");
+        }
+        return;
+      }
+
+      const favBtn = e.target.closest("[data-fav-id]");
+      if (favBtn) {
+        const id = favBtn.getAttribute("data-fav-id");
+        if (savedIds.has(id)) {
+          savedIds.delete(id);
+          showToast("Đã bỏ lưu phòng.");
+        } else {
+          savedIds.add(id);
+          showToast("Đã lưu phòng.");
+        }
+        renderRooms();
+        return;
+      }
+
+      const detailBtn = e.target.closest("[data-detail-id]");
+      if (detailBtn) openDetailModal(detailBtn.getAttribute("data-detail-id"));
+    });
+
+    // Đồng bộ thời gian thực nếu đã cấu hình Firebase
+    if (hasCloud && db) {
+      onSnapshot(query(collection(db, "rooms"), orderBy("createdAtMs", "desc")), (snap) => {
+        rooms = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        persistLocal();
         renderRooms();
       });
 
-      onSnapshot(collection(db, "admins"), (snapshot) => {
-        const nextAdmins = new Set(SUPER_ADMIN_EMAILS);
-        snapshot.docs.forEach((d) => nextAdmins.add(d.id.toLowerCase()));
-        allowedAdmins = nextAdmins;
-        renderAdminsList();
-        updateAuthUI();
-      });
-
-      function renderAdminsList() {
-        const container = document.getElementById("adminsListContainer");
-        container.innerHTML = [...allowedAdmins]
-          .map((email) => {
-            const isSuper = SUPER_ADMIN_EMAILS.includes(email);
-            return `
-              <div class="admin-row">
-                <div>
-                  <strong style="font-size:0.86rem;">${escapeHTML(email)}</strong>
-                  <div style="font-size:0.75rem;color:var(--slate-500);">${isSuper ? "Chủ sở hữu chính" : "Người được cấp quyền"}</div>
-                </div>
-                ${isSuper ? "" : `<button type="button" class="btn btn-danger" data-remove-admin="${escapeHTML(email)}">Gỡ</button>`}
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      document.getElementById("addAdminForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!isAuthorizedAdmin) return;
-        const email = document.getElementById("newAdminEmail").value.trim().toLowerCase();
-        if (!email) return;
-        try {
-          await setDoc(doc(db, "admins", email), {
-            addedBy: currentUser.email,
-            addedAt: serverTimestamp()
-          });
-          document.getElementById("newAdminEmail").value = "";
-          showToast("Đã cấp quyền cho " + email);
-        } catch (err) {
-          showToast("Lỗi: " + err.message);
-        }
-      });
-
-      document.getElementById("adminsListContainer").addEventListener("click", async (e) => {
-        const btn = e.target.closest("[data-remove-admin]");
-        if (!btn || !isAuthorizedAdmin) return;
-        const email = btn.getAttribute("data-remove-admin");
-        await deleteDoc(doc(db, "admins", email));
-        showToast("Đã gỡ quyền " + email);
-      });
-
-      document.getElementById("postRoomForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        if (!isAuthorizedAdmin) return;
-
-        const btn = document.getElementById("submitRoomBtn");
-        btn.disabled = true;
-        btn.textContent = "Đang lưu...";
-
-        const selectedAmenities = [...document.querySelectorAll("#postAmenitiesGroup input:checked")].map((i) => i.value);
-
-        try {
-          await addDoc(collection(db, "rooms"), {
-            code: document.getElementById("postCode").value.trim().toUpperCase(),
-            type: document.getElementById("postType").value,
-            district: document.getElementById("postDistrict").value,
-            title: document.getElementById("postTitle").value.trim(),
-            price: Number(document.getElementById("postPrice").value),
-            area: Number(document.getElementById("postArea").value),
-            deposit: document.getElementById("postDeposit").value.trim() || "1 tháng",
-            address: document.getElementById("postAddress").value.trim(),
-            image: document.getElementById("postImage").value.trim() || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
-            host: document.getElementById("postHost").value.trim(),
-            phone: document.getElementById("postPhone").value.trim(),
-            parking: document.getElementById("postParking").value.trim() || "150.000đ/xe",
-            electric: document.getElementById("postElec").value.trim() || "3.800đ/kWh",
-            water: document.getElementById("postWater").value.trim() || "100.000đ/người",
-            amenities: selectedAmenities,
-            description: document.getElementById("postDesc").value.trim(),
-            authorEmail: currentUser.email,
-            createdAt: serverTimestamp()
-          });
-
-          e.target.reset();
-          document.getElementById("postModal").classList.remove("open");
-          showToast("Đã đăng phòng mới lên web!");
-        } catch (err) {
-          showToast("Lỗi đăng phòng: " + err.message);
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Đăng phòng lên web";
-        }
-      });
-
-      roomsGrid.addEventListener("click", async (e) => {
-        const delBtn = e.target.closest("[data-delete-id]");
-        if (delBtn) {
-          if (!isAuthorizedAdmin) return;
-          const id = delBtn.getAttribute("data-delete-id");
-          if (confirm("Xóa phòng này khỏi website?")) {
-            await deleteDoc(doc(db, "rooms", id));
-            showToast("Đã xóa phòng.");
-          }
-          return;
-        }
-
-        const favBtn = e.target.closest("[data-fav-id]");
-        if (favBtn) {
-          const id = favBtn.getAttribute("data-fav-id");
-          if (savedIds.has(id)) {
-            savedIds.delete(id);
-            showToast("Đã bỏ lưu.");
-          } else {
-            savedIds.add(id);
-            showToast("Đã lưu phòng.");
-          }
-          renderRooms();
-          return;
-        }
-
-        const detailBtn = e.target.closest("[data-detail-id]");
-        if (detailBtn) openDetailModal(detailBtn.getAttribute("data-detail-id"));
+      onSnapshot(collection(db, "landlords"), (snap) => {
+        landlords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        persistLocal();
+        renderLandlordsManagement();
       });
     }
 
-    // Sự kiện bộ lọc
+    // Sự kiện bộ lọc & đóng modal
     document.getElementById("filterForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.keyword = document.getElementById("keywordInput").value;
@@ -1591,12 +1796,9 @@
       renderRooms();
     });
 
-    openPostModalBtn.addEventListener("click", () => document.getElementById("postModal").classList.add("open"));
-    document.getElementById("closePostModal").addEventListener("click", () => document.getElementById("postModal").classList.remove("open"));
-    document.getElementById("cancelPostBtn").addEventListener("click", () => document.getElementById("postModal").classList.remove("open"));
-    manageAdminsBtn.addEventListener("click", () => document.getElementById("adminsModal").classList.add("open"));
-    document.getElementById("closeAdminsModal").addEventListener("click", () => document.getElementById("adminsModal").classList.remove("open"));
     document.getElementById("closeDetailModal").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+
+    updateAuthUI();
   </script>
 </body>
 </html>
