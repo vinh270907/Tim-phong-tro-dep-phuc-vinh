@@ -265,7 +265,7 @@
       padding: 56px 0 84px;
     }
 
-    .hero-content { max-width: 760px; }
+    .hero-content { max-width: 780px; }
 
     .hero-pill {
       display: inline-flex;
@@ -295,7 +295,7 @@
       color: #e2e8f0;
       font-size: 1rem;
       margin-bottom: 24px;
-      max-width: 640px;
+      max-width: 650px;
     }
 
     .hero-metrics { display: flex; flex-wrap: wrap; gap: 28px; }
@@ -314,7 +314,7 @@
 
     .search-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr auto;
+      grid-template-columns: 1.7fr 1fr 1fr 1fr auto;
       gap: 12px;
       align-items: end;
     }
@@ -481,11 +481,34 @@
     .room-address {
       font-size: 0.83rem;
       color: var(--slate-500);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       display: -webkit-box;
       -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    .room-landmarks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .landmark-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border: 1px solid #bfdbfe;
+    }
+
+    .landmark-pill.company {
+      background: var(--amber-50);
+      color: var(--amber-700);
+      border-color: #fde68a;
     }
 
     .room-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
@@ -533,6 +556,16 @@
 
     .map-header h2 { font-size: 1.25rem; font-weight: 800; color: var(--navy-950); }
     .map-header p { font-size: 0.84rem; color: var(--slate-500); }
+
+    .map-dest-bar {
+      padding: 14px 22px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
 
     #overviewMap {
       width: 100%;
@@ -592,7 +625,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 780px;
+      max-width: 800px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--white);
@@ -816,7 +849,6 @@
           ⚙ Quản lý tài khoản
         </button>
 
-        <!-- Chip tài khoản Khách (mặc định khi chưa đăng nhập, không cần đăng ký/đăng nhập) -->
         <div class="user-chip" id="guestChip">
           <span>Tài khoản khách</span>
           <span class="role-pill role-guest">Tham khảo</span>
@@ -829,7 +861,6 @@
           Đăng nhập
         </button>
 
-        <!-- Chip khi đã đăng nhập tài khoản quản trị / cho thuê -->
         <div class="user-chip hidden" id="userChip">
           <span id="userLabel">Tài khoản</span>
           <span class="role-pill" id="userRolePill">Vai trò</span>
@@ -842,10 +873,10 @@
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-pill">✦ Vào xem tham khảo tự do không cần đăng nhập • Bản đồ &amp; Dẫn đường trực tiếp</div>
+        <div class="hero-pill">✦ Tìm trọ gần Trường học &amp; Công ty theo tên đầy đủ hoặc tên viết tắt</div>
         <h1>Tìm không gian sống <span>tiện nghi &amp; an tâm</span> ngay hôm nay</h1>
         <p>
-          Chuyên cho thuê phòng trọ cao cấp, studio và căn hộ dịch vụ đầy đủ nội thất tại các quận trung tâm TP.HCM. Xem tham khảo nhanh, xem bản đồ và gọi trực tiếp hotline để đặt lịch xem phòng.
+          Chuyên cho thuê phòng trọ cao cấp, studio và căn hộ dịch vụ đầy đủ nội thất tại TP.HCM. Tìm nhanh theo tên trường, tên viết tắt (NTTU, HUTECH, HIU, TDTU...) hoặc công ty, khu làm việc.
         </p>
         <div class="hero-metrics">
           <div class="metric">
@@ -869,8 +900,9 @@
     <form class="search-box" id="filterForm">
       <div class="search-grid">
         <div class="field">
-          <label for="keywordInput">Tìm theo đường, mã phòng, từ khóa</label>
-          <input type="text" id="keywordInput" class="control" placeholder="VD: Nguyễn Thị Thập, TX-Q701, ban công..." />
+          <label for="keywordInput">Tìm theo đường, Trường, Công ty (tên đầy đủ / viết tắt)</label>
+          <input type="text" id="keywordInput" list="placeSuggestionsList" class="control" placeholder="VD: NTTU, ĐH Nguyễn Tất Thành, HUTECH, FPT, VNG, KCN Tân Thuận..." />
+          <datalist id="placeSuggestionsList"></datalist>
         </div>
 
         <div class="field">
@@ -933,7 +965,7 @@
     <div class="guest-preview-banner" id="guestBanner">
       <div>
         <strong style="color:var(--navy-950);font-size:0.92rem;">Chế độ Tài khoản khách:</strong>
-        <span style="color:var(--slate-700);font-size:0.86rem;">Không cần đăng ký hay đăng nhập — bạn có thể xem tham khảo sơ qua phòng, xem bản đồ hoặc gọi trực tiếp hotline tư vấn.</span>
+        <span style="color:var(--slate-700);font-size:0.86rem;">Không cần đăng ký hay đăng nhập — bạn có thể xem tham khảo sơ qua phòng, tìm theo trường/công ty hoặc gọi trực tiếp hotline tư vấn.</span>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="tel:0373306947" class="btn btn-call" id="bannerHotlineBtn">📞 Gọi ngay 0373306947</a>
@@ -963,23 +995,27 @@
     <div class="rooms-grid" id="roomsGrid"></div>
   </main>
 
-  <!-- Bản đồ hiển thị sẵn ngay khi chưa nhập địa chỉ -->
+  <!-- Bản đồ tổng quan -->
   <section class="container map-section" id="ban-do-tong-quan">
     <div class="map-card">
       <div class="map-header">
         <div>
-          <h2>Bản đồ khu vực &amp; Dẫn đường</h2>
-          <p id="mapSummaryText">Bản đồ TP.HCM đang hiển thị sẵn — bạn có thể xem khu vực, lấy vị trí hoặc mở dẫn đường ngay cả khi chưa nhập địa chỉ.</p>
+          <h2>Bản đồ vị trí &amp; Dẫn đường tới Trường / Công ty / Phòng trọ</h2>
+          <p id="mapSummaryText">Chọn trường, công ty hoặc nhập điểm đến để xem bản đồ và dẫn đường chính xác.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" id="locateMeOverviewBtn">
             📍 Vị trí của tôi
           </button>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=TP.+H%E1%BB%93+Ch%C3%AD+Minh,+Vi%E1%BB%87t+Nam" target="_blank" rel="noopener" class="btn btn-orange" id="quickMapNavLink">
-            🧭 Mở dẫn đường Maps
-          </a>
         </div>
       </div>
+
+      <div class="map-dest-bar">
+        <input type="text" id="mapDestInput" list="placeSuggestionsList" class="control" style="max-width:420px;height:40px;" placeholder="Nhập tên trường (VD: NTTU, HUTECH), công ty (VD: FPT) hoặc địa chỉ..." />
+        <button type="button" class="btn btn-navy" id="focusMapDestBtn" style="height:40px;">Xem trên bản đồ</button>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-orange" id="quickMapNavLink" style="height:40px;">🧭 Dẫn đường Google Maps</a>
+      </div>
+
       <div id="overviewMap"></div>
     </div>
   </section>
@@ -988,16 +1024,16 @@
     <div class="container">
       <div class="trust-grid">
         <div class="trust-card">
-          <h3>1. Xem tham khảo nhanh, không rườm rà</h3>
-          <p>Khách thuê có thể vào xem sơ qua phòng, mức giá, vị trí bản đồ và gọi trực tiếp hotline mà không bắt buộc đăng ký tài khoản.</p>
+          <h3>1. Tìm theo Trường học &amp; Công ty cực nhanh</h3>
+          <p>Hỗ trợ tìm kiếm theo cả tên đầy đủ lẫn tên viết tắt của trường đại học, công ty, khu công nghiệp giúp sinh viên và người đi làm chọn trọ thuận đường.</p>
         </div>
         <div class="trust-card">
-          <h3>2. Bản đồ trực quan &amp; Dẫn đường tiện lợi</h3>
-          <p>Bản đồ hiển thị sẵn ngay khi mở trang, dễ dàng định vị khu vực và mở chỉ đường Google Maps tới từng phòng.</p>
+          <h3>2. Bản đồ chuẩn xác &amp; Dẫn đường trực tiếp</h3>
+          <p>Không tự dẫn nhầm vị trí mặc định — chỉ đường đúng theo địa chỉ phòng, trường học hoặc công ty bạn nhập.</p>
         </div>
         <div class="trust-card">
-          <h3>3. Hỗ trợ trực tiếp qua hotline</h3>
-          <p>Liên hệ nhanh hotline <strong id="trustHotlineText">0373306947</strong> để được tư vấn phòng phù hợp và đặt lịch xem phòng thực tế.</p>
+          <h3>3. Xem tham khảo tự do &amp; Hotline hỗ trợ</h3>
+          <p>Không cần đăng nhập vẫn xem tham khảo được ngay, hoặc gọi hotline <strong id="trustHotlineText">0373306947</strong> để được tư vấn trực tiếp.</p>
         </div>
       </div>
     </div>
@@ -1065,7 +1101,7 @@
     </div>
   </div>
 
-  <!-- Modal Đăng phòng mới -->
+  <!-- Modal Đăng phòng mới (có Trường, Tên trường viết tắt, Công ty, Tên công ty viết tắt) -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1104,7 +1140,7 @@
 
           <div class="field">
             <label for="postTitle">Tiêu đề tin đăng *</label>
-            <input type="text" id="postTitle" class="control" required placeholder="VD: Studio ban công thoáng mát full nội thất gần Lotte Mart Q7" />
+            <input type="text" id="postTitle" class="control" required placeholder="VD: Studio ban công thoáng mát full nội thất gần NTTU Quận 7" />
           </div>
 
           <div class="form-grid-3">
@@ -1122,14 +1158,38 @@
             </div>
           </div>
 
+          <!-- Trường học & Tên trường viết tắt -->
           <div class="form-grid-2">
             <div class="field">
-              <label for="postAddress">Địa chỉ chi tiết (tùy chọn ghi rõ hoặc theo khu vực)</label>
-              <input type="text" id="postAddress" class="control" placeholder="VD: Đường số 15, P. Tân Quy, Quận 7, TP.HCM" />
+              <label for="postSchoolName">Gần trường (Tên trường đầy đủ)</label>
+              <input type="text" id="postSchoolName" class="control" placeholder="VD: Trường Đại học Nguyễn Tất Thành" />
+            </div>
+            <div class="field">
+              <label for="postSchoolShort">Tên trường viết tắt</label>
+              <input type="text" id="postSchoolShort" class="control" placeholder="VD: NTTU" />
+            </div>
+          </div>
+
+          <!-- Công ty & Tên công ty viết tắt -->
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="postCompanyName">Gần công ty / Khu làm việc (Tên đầy đủ)</label>
+              <input type="text" id="postCompanyName" class="control" placeholder="VD: Khu chế xuất Tân Thuận / Công ty Cổ phần VNG" />
+            </div>
+            <div class="field">
+              <label for="postCompanyShort">Tên công ty viết tắt</label>
+              <input type="text" id="postCompanyShort" class="control" placeholder="VD: KCX Tân Thuận / VNG" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="postAddress">Địa chỉ chi tiết *</label>
+              <input type="text" id="postAddress" class="control" required placeholder="VD: 148/3 Đường Lê Văn Lương, P. Tân Hưng, Quận 7, TP.HCM" />
             </div>
             <div class="field">
               <label for="postCoords">Tọa độ bản đồ (tùy chọn)</label>
-              <input type="text" id="postCoords" class="control" placeholder="VD: 10.7326, 106.7218 (để trống tự lấy theo quận)" />
+              <input type="text" id="postCoords" class="control" placeholder="VD: 10.7412, 106.7015 (để trống tự lấy theo khu vực)" />
             </div>
           </div>
 
@@ -1178,7 +1238,7 @@
 
           <div class="field" style="margin-bottom:16px;">
             <label for="postDesc">Mô tả chi tiết phòng</label>
-            <textarea id="postDesc" class="control" placeholder="Mô tả nội thất có sẵn, vị trí thuận tiện đi lại, giờ giấc..."></textarea>
+            <textarea id="postDesc" class="control" placeholder="Mô tả nội thất có sẵn, khoảng cách tới trường/công ty, giờ giấc..."></textarea>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;">
@@ -1206,7 +1266,6 @@
           <span class="role-pill role-admin">Chủ hệ thống</span>
         </div>
 
-        <!-- Mục thay đổi SĐT hotline chỉ dành cho Admin chính -->
         <h4 style="font-size:0.95rem;font-weight:800;margin-bottom:8px;color:var(--navy-950);">Thay đổi SĐT hotline hệ thống (chỉ Admin chính)</h4>
         <form id="hotlineForm" class="form-grid-2" style="margin-bottom:18px;align-items:end;">
           <div class="field" style="margin-bottom:0;">
@@ -1276,12 +1335,33 @@
       "Tân Bình": [10.8015, 106.6526]
     };
 
-    const LS_ROOMS = "troxinh_v7_rooms";
-    const LS_SAVED = "troxinh_v7_saved";
-    const LS_LANDLORDS = "troxinh_v7_landlords";
-    const LS_ADMIN2 = "troxinh_v7_admin2";
-    const LS_SESSION = "troxinh_v7_session";
-    const LS_HOTLINE = "troxinh_v7_hotline";
+    // Danh mục Trường học & Công ty (tên đầy đủ + tên viết tắt + tọa độ) để gợi ý & định vị chuẩn
+    const KNOWN_LANDMARKS = [
+      { kind: "school", full: "Trường Đại học Nguyễn Tất Thành", short: "NTTU", district: "Quận 4", coords: [10.7611, 106.7104] },
+      { kind: "school", full: "Trường Đại học Nguyễn Tất Thành (Cơ sở Quận 7)", short: "NTTU Q7", district: "Quận 7", coords: [10.7392, 106.7016] },
+      { kind: "school", full: "Trường Đại học Công nghệ TP.HCM", short: "HUTECH", district: "Bình Thạnh", coords: [10.8016, 106.7144] },
+      { kind: "school", full: "Trường Đại học Quốc tế Hồng Bàng", short: "HIU", district: "Bình Thạnh", coords: [10.7972, 106.7036] },
+      { kind: "school", full: "Trường Đại học Tôn Đức Thắng", short: "TDTU", district: "Quận 7", coords: [10.7326, 106.6997] },
+      { kind: "school", full: "Đại học RMIT Việt Nam (Nam Sài Gòn)", short: "RMIT", district: "Quận 7", coords: [10.7294, 106.6943] },
+      { kind: "school", full: "Trường Đại học Tài chính - Marketing", short: "UFM", district: "Quận 7", coords: [10.7438, 106.7145] },
+      { kind: "school", full: "Trường Đại học Luật TP.HCM", short: "ULAW", district: "Quận 4", coords: [10.7676, 106.7063] },
+      { kind: "school", full: "Trường Đại học Kinh tế TP.HCM", short: "UEH", district: "Quận 1", coords: [10.7834, 106.6952] },
+      { kind: "school", full: "Trường Đại học Giao thông Vận tải TP.HCM", short: "UTH", district: "Bình Thạnh", coords: [10.8043, 106.7168] },
+      { kind: "school", full: "Trường Đại học Công nghiệp TP.HCM", short: "IUH", district: "Gò Vấp", coords: [10.8222, 106.6875] },
+      { kind: "company", full: "Khu chế xuất Tân Thuận", short: "KCX Tân Thuận", district: "Quận 7", coords: [10.7518, 106.7315] },
+      { kind: "company", full: "Công ty Cổ phần VNG (VNG Campus)", short: "VNG", district: "Quận 7", coords: [10.7536, 106.7389] },
+      { kind: "company", full: "Khu đô thị Phú Mỹ Hưng", short: "PMH", district: "Quận 7", coords: [10.7292, 106.7219] },
+      { kind: "company", full: "Công ty TNHH Phần mềm FPT (F-Town)", short: "FPT Software", district: "Thủ Đức", coords: [10.8552, 106.7854] },
+      { kind: "company", full: "Khu Công nghệ cao TP.HCM", short: "SHTP", district: "Thủ Đức", coords: [10.8548, 106.7902] },
+      { kind: "company", full: "Tòa nhà Landmark 81 - Vinhomes Central Park", short: "LM81", district: "Bình Thạnh", coords: [10.7950, 106.7218] }
+    ];
+
+    const LS_ROOMS = "troxinh_v8_rooms";
+    const LS_SAVED = "troxinh_v8_saved";
+    const LS_LANDLORDS = "troxinh_v8_landlords";
+    const LS_ADMIN2 = "troxinh_v8_admin2";
+    const LS_SESSION = "troxinh_v8_session";
+    const LS_HOTLINE = "troxinh_v8_hotline";
 
     function safeLoadJSON(key, fallback) {
       try {
@@ -1303,6 +1383,7 @@
     let overviewMap = null;
     let overviewMarkersLayer = null;
     let userMarker = null;
+    let selectedDestMarker = null;
     let detailMapInstance = null;
 
     const state = {
@@ -1330,6 +1411,36 @@
     const userChip = document.getElementById("userChip");
     const userLabel = document.getElementById("userLabel");
     const userRolePill = document.getElementById("userRolePill");
+
+    function populatePlaceSuggestions() {
+      const datalist = document.getElementById("placeSuggestionsList");
+      if (!datalist) return;
+      const items = [];
+      KNOWN_LANDMARKS.forEach((lm) => {
+        items.push(`<option value="${escapeHTML(lm.short)} - ${escapeHTML(lm.full)}"></option>`);
+      });
+      rooms.forEach((r) => {
+        if (r.schoolShort || r.schoolName) {
+          items.push(`<option value="${escapeHTML([r.schoolShort, r.schoolName].filter(Boolean).join(" - "))}"></option>`);
+        }
+        if (r.companyShort || r.companyName) {
+          items.push(`<option value="${escapeHTML([r.companyShort, r.companyName].filter(Boolean).join(" - "))}"></option>`);
+        }
+      });
+      datalist.innerHTML = [...new Set(items)].join("");
+    }
+
+    function matchLandmark(query) {
+      const q = String(query || "").trim().toLowerCase();
+      if (!q) return null;
+      return KNOWN_LANDMARKS.find(
+        (lm) =>
+          lm.short.toLowerCase() === q ||
+          lm.full.toLowerCase().includes(q) ||
+          q.includes(lm.short.toLowerCase()) ||
+          q.includes(lm.full.toLowerCase())
+      ) || null;
+    }
 
     function showToast(msg) {
       const wrap = document.getElementById("toastWrap");
@@ -1382,31 +1493,49 @@
       }
     }
 
-    function parseCoords(rawCoords, district, seedId) {
+    function parseCoords(rawCoords, district, seedId, schoolQuery, companyQuery) {
       if (rawCoords) {
         const parts = String(rawCoords).split(",").map((n) => parseFloat(n.trim()));
         if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
           return [parts[0], parts[1]];
         }
       }
-      const base = DISTRICT_COORDS[district] || [10.7769, 106.7009];
+      const lm = matchLandmark(schoolQuery) || matchLandmark(companyQuery);
+      if (lm) return lm.coords;
+
+      const base = DISTRICT_COORDS[district] || [10.7420, 106.7060];
       let hash = 0;
       const str = String(seedId || district || "tx");
       for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) % 1000;
-      const latOffset = ((hash % 40) - 20) * 0.0004;
-      const lngOffset = ((Math.floor(hash / 40) % 40) - 20) * 0.0004;
+      const latOffset = ((hash % 40) - 20) * 0.0003;
+      const lngOffset = ((Math.floor(hash / 40) % 40) - 20) * 0.0003;
       return [Number((base[0] + latOffset).toFixed(6)), Number((base[1] + lngOffset).toFixed(6))];
     }
 
-    function buildDirectionsUrl(room, travelMode) {
-      const coords = room ? parseCoords(room.coords, room.district, room.id) : (DISTRICT_COORDS[state.district] || [10.7769, 106.7009]);
-      const dest = room && room.address
-        ? `${room.address}, TP.HCM`
-        : room && room.district
-        ? `${room.district}, TP. Hồ Chí Minh`
-        : state.district
-        ? `${state.district}, TP. Hồ Chí Minh`
-        : `${coords[0]},${coords[1]}`;
+    // Chỉ tạo link dẫn đường khi có địa chỉ phòng hoặc điểm đến người dùng nhập — không tự ép về tâm Quận 1
+    function buildDirectionsUrl(room, travelMode, customDestText) {
+      let dest = "";
+      if (customDestText && customDestText.trim()) {
+        const matched = matchLandmark(customDestText);
+        dest = matched ? `${matched.full}, TP. Hồ Chí Minh` : `${customDestText.trim()}, TP. Hồ Chí Minh`;
+      } else if (room) {
+        if (room.address && room.address.trim()) {
+          dest = `${room.address.trim()}, TP. Hồ Chí Minh`;
+        } else if (room.schoolName || room.schoolShort) {
+          dest = `${room.schoolName || room.schoolShort}, TP. Hồ Chí Minh`;
+        } else if (room.companyName || room.companyShort) {
+          dest = `${room.companyName || room.companyShort}, TP. Hồ Chí Minh`;
+        } else if (room.district) {
+          dest = `${room.district}, TP. Hồ Chí Minh`;
+        }
+      } else if (state.keyword.trim()) {
+        const matched = matchLandmark(state.keyword);
+        dest = matched ? `${matched.full}, TP. Hồ Chí Minh` : `${state.keyword.trim()}, TP. Hồ Chí Minh`;
+      } else if (state.district) {
+        dest = `${state.district}, TP. Hồ Chí Minh`;
+      }
+
+      if (!dest) return "";
 
       const params = new URLSearchParams({
         api: "1",
@@ -1488,6 +1617,7 @@
       }
 
       applyHotlineUI();
+      populatePlaceSuggestions();
       renderRooms();
       renderLandlordsManagement();
     }
@@ -1501,13 +1631,36 @@
     function getFilteredRooms() {
       const kw = state.keyword.trim().toLowerCase();
       const dist = state.district.trim().toLowerCase();
+      const matchedLm = matchLandmark(kw);
 
       const list = rooms.filter((room) => {
         if (state.onlySaved && !savedIds.has(room.id)) return false;
         if (dist && !String(room.district || "").toLowerCase().includes(dist) && !String(room.address || "").toLowerCase().includes(dist)) return false;
         if (kw) {
-          const hay = `${room.code || ""} ${room.title || ""} ${room.address || ""} ${room.district || ""} ${room.type || ""} ${room.description || ""}`.toLowerCase();
-          if (!hay.includes(kw)) return false;
+          const hay = [
+            room.code,
+            room.title,
+            room.address,
+            room.district,
+            room.type,
+            room.schoolName,
+            room.schoolShort,
+            room.companyName,
+            room.companyShort,
+            room.description
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+          const directMatch = hay.includes(kw);
+          const landmarkMatch =
+            matchedLm &&
+            (hay.includes(matchedLm.short.toLowerCase()) ||
+              hay.includes(matchedLm.full.toLowerCase()) ||
+              String(room.district || "").toLowerCase() === matchedLm.district.toLowerCase());
+
+          if (!directMatch && !landmarkMatch) return false;
         }
         if (state.priceRange !== "all") {
           const [minP, maxP] = state.priceRange.split("-").map(Number);
@@ -1526,7 +1679,7 @@
 
     function initOverviewMap() {
       if (!window.L || overviewMap) return;
-      overviewMap = L.map("overviewMap").setView([10.7769, 106.7009], 12);
+      overviewMap = L.map("overviewMap").setView([10.7626, 106.7060], 12);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap"
       }).addTo(overviewMap);
@@ -1534,17 +1687,45 @@
       updateOverviewMapMarkers(getFilteredRooms());
     }
 
-    function updateOverviewMapMarkers(list) {
-      const quickNav = document.getElementById("quickMapNavLink");
-      if (quickNav) {
-        quickNav.href = buildDirectionsUrl(null, "driving");
+    function focusDestinationOnMap(destText) {
+      const cleanText = String(destText || "").trim();
+      if (!cleanText) {
+        showToast("Hãy nhập tên trường (VD: NTTU, HUTECH), công ty hoặc địa chỉ cần xem.");
+        return;
       }
+      const matched = matchLandmark(cleanText);
+      const targetCoords = matched
+        ? matched.coords
+        : state.district && DISTRICT_COORDS[state.district]
+        ? DISTRICT_COORDS[state.district]
+        : [10.7626, 106.7060];
+
+      if (overviewMap) {
+        if (selectedDestMarker) overviewMap.removeLayer(selectedDestMarker);
+        const label = matched ? `${matched.short} — ${matched.full}` : cleanText;
+        const dirUrl = buildDirectionsUrl(null, "driving", cleanText);
+        selectedDestMarker = L.marker(targetCoords)
+          .addTo(overviewMap)
+          .bindPopup(
+            `<div style="font-family:'Be Vietnam Pro',sans-serif;">
+              <strong>${escapeHTML(label)}</strong><br/>
+              <a href="${dirUrl}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:4px 8px;border-radius:6px;background:#ea580c;color:#fff;font-size:0.76rem;font-weight:600;text-decoration:none;">🧭 Dẫn đường tới đây</a>
+            </div>`
+          )
+          .openPopup();
+        overviewMap.setView(targetCoords, 15);
+      }
+    }
+
+    function updateOverviewMapMarkers(list) {
+      const destInput = document.getElementById("mapDestInput");
+      const customDest = destInput ? destInput.value.trim() : "";
 
       const summary = document.getElementById("mapSummaryText");
       if (summary) {
         summary.textContent = list.length
-          ? `Bản đồ đang hiển thị ${list.length} phòng trên bản đồ. Nhấn vào điểm ghim để xem chi tiết & dẫn đường.`
-          : "Bản đồ khu vực đang hiển thị sẵn (chưa có tin phòng hoặc chưa nhập địa chỉ). Bạn vẫn có thể xem bản đồ hoặc mở dẫn đường trực tiếp.";
+          ? `Đang hiển thị ${list.length} vị trí phòng trên bản đồ. Nhập tên trường hoặc công ty bên dưới để dẫn đường trực tiếp.`
+          : "Bản đồ đang hiển thị sẵn — nhập tên trường (VD: NTTU, HUTECH), tên công ty hoặc địa chỉ bên dưới để dẫn đường chuẩn xác.";
       }
 
       if (!overviewMap || !overviewMarkersLayer) return;
@@ -1553,18 +1734,22 @@
       const bounds = [];
 
       list.forEach((room) => {
-        const coords = parseCoords(room.coords, room.district, room.id);
+        const coords = parseCoords(room.coords, room.district, room.id, room.schoolShort || room.schoolName, room.companyShort || room.companyName);
         bounds.push(coords);
         const dirUrl = buildDirectionsUrl(room, "driving");
+        const schoolBadge = room.schoolShort || room.schoolName ? `<div>🎓 Gần: ${escapeHTML([room.schoolShort, room.schoolName].filter(Boolean).join(" - "))}</div>` : "";
+        const companyBadge = room.companyShort || room.companyName ? `<div>🏢 Gần: ${escapeHTML([room.companyShort, room.companyName].filter(Boolean).join(" - "))}</div>` : "";
         const marker = L.marker(coords).addTo(overviewMarkersLayer);
         marker.bindPopup(`
-          <div style="min-width:190px;font-family:'Be Vietnam Pro',sans-serif;">
+          <div style="min-width:205px;font-family:'Be Vietnam Pro',sans-serif;font-size:0.78rem;">
             <div style="font-weight:700;font-size:0.9rem;color:#0f294a;margin-bottom:4px;">${escapeHTML(room.title)}</div>
-            <div style="font-size:0.8rem;color:#ea580c;font-weight:700;margin-bottom:4px;">${formatVND(room.price)}/tháng • ${escapeHTML(room.district)}</div>
-            <div style="font-size:0.76rem;color:#475569;margin-bottom:8px;">${escapeHTML(room.address || room.district)}</div>
+            <div style="color:#ea580c;font-weight:700;margin-bottom:4px;">${formatVND(room.price)}/tháng • ${escapeHTML(room.district)}</div>
+            ${schoolBadge}
+            ${companyBadge}
+            <div style="color:#475569;margin:4px 0 8px;">${escapeHTML(room.address || room.district)}</div>
             <div style="display:flex;gap:6px;">
               <button type="button" onclick="window.__openRoomDetail('${escapeHTML(room.id)}')" style="padding:4px 8px;border:none;border-radius:6px;background:#0f294a;color:#fff;font-size:0.75rem;font-weight:600;cursor:pointer;">Chi tiết</button>
-              <a href="${dirUrl}" target="_blank" rel="noopener" style="padding:4px 8px;border-radius:6px;background:#ea580c;color:#fff;font-size:0.75rem;font-weight:600;text-decoration:none;">Dẫn đường</a>
+              ${dirUrl ? `<a href="${dirUrl}" target="_blank" rel="noopener" style="padding:4px 8px;border-radius:6px;background:#ea580c;color:#fff;font-size:0.75rem;font-weight:600;text-decoration:none;">Dẫn đường</a>` : ""}
             </div>
           </div>
         `);
@@ -1574,12 +1759,10 @@
         bounds.push([userLocation.lat, userLocation.lng]);
       }
 
-      if (bounds.length > 0) {
+      if (bounds.length > 0 && !customDest) {
         overviewMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
-      } else if (state.district && DISTRICT_COORDS[state.district]) {
+      } else if (state.district && DISTRICT_COORDS[state.district] && !customDest) {
         overviewMap.setView(DISTRICT_COORDS[state.district], 13);
-      } else {
-        overviewMap.setView([10.7769, 106.7009], 12);
       }
     }
 
@@ -1603,17 +1786,35 @@
             overviewMap.setView([userLocation.lat, userLocation.lng], 14);
           }
           updateOverviewMapMarkers(getFilteredRooms());
-          showToast("Đã cập nhật vị trí hiện tại để dẫn đường!");
+          showToast("Đã cập nhật vị trí hiện tại của bạn!");
           if (callback) callback(userLocation);
         },
         () => {
-          showToast("Không lấy được vị trí GPS (vẫn có thể mở Google Maps dẫn đường).");
+          showToast("Không lấy được vị trí GPS (vẫn có thể mở Google Maps dẫn đường theo địa chỉ).");
           if (callback) callback(null);
         }
       );
     }
 
     document.getElementById("locateMeOverviewBtn").addEventListener("click", () => requestUserLocation());
+
+    document.getElementById("focusMapDestBtn").addEventListener("click", () => {
+      const val = document.getElementById("mapDestInput").value;
+      focusDestinationOnMap(val);
+    });
+
+    document.getElementById("quickMapNavLink").addEventListener("click", (e) => {
+      const mapInputVal = document.getElementById("mapDestInput").value.trim();
+      const targetQuery = mapInputVal || state.keyword.trim() || state.district;
+      if (!targetQuery) {
+        e.preventDefault();
+        showToast("Hãy nhập tên trường, công ty hoặc địa chỉ cần dẫn đường trước nhé!");
+        document.getElementById("mapDestInput").focus();
+        return;
+      }
+      const url = buildDirectionsUrl(null, "driving", targetQuery);
+      e.currentTarget.href = url;
+    });
 
     function renderRooms() {
       totalRoomsStat.textContent = String(rooms.length);
@@ -1634,7 +1835,7 @@
         roomsGrid.innerHTML = `
           <div class="empty-state">
             <h3>${rooms.length === 0 ? "Chưa có tin phòng nào trên danh sách" : "Chưa có phòng phù hợp bộ lọc"}</h3>
-            <p style="margin-bottom:14px;">${rooms.length === 0 ? "Bạn vẫn có thể xem bản đồ bên dưới hoặc gọi hotline để được tư vấn phòng nhanh." : "Hãy thử chọn khu vực khác hoặc đặt lại bộ lọc tìm kiếm."}</p>
+            <p style="margin-bottom:14px;">${rooms.length === 0 ? "Bạn vẫn có thể xem bản đồ bên dưới, nhập tên trường/công ty để dẫn đường hoặc gọi hotline tư vấn." : "Hãy thử tìm theo tên trường/công ty khác hoặc đặt lại bộ lọc."}</p>
             <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
               <a href="tel:${cleanDigits(hotlinePhone)}" class="btn btn-call">📞 Gọi ${escapeHTML(hotlinePhone)}</a>
               <a href="#ban-do-tong-quan" class="btn btn-outline">🗺 Xem bản đồ</a>
@@ -1654,6 +1855,15 @@
             isPrimaryAdmin() ||
             currentSession?.role === "admin2" ||
             (currentSession?.ownerId && room.ownerId === currentSession.ownerId && isLandlordApproved(currentSession.ownerId));
+
+          const schoolTag =
+            room.schoolShort || room.schoolName
+              ? `<span class="landmark-pill">🎓 ${escapeHTML([room.schoolShort, room.schoolName].filter(Boolean).join(" — "))}</span>`
+              : "";
+          const companyTag =
+            room.companyShort || room.companyName
+              ? `<span class="landmark-pill company">🏢 ${escapeHTML([room.companyShort, room.companyName].filter(Boolean).join(" — "))}</span>`
+              : "";
 
           const specs = [
             `<span class="spec-badge">📐 ${escapeHTML(room.area)} m²</span>`,
@@ -1677,6 +1887,7 @@
                 <div class="room-district">${escapeHTML(room.district)}</div>
                 <h3 class="room-title">${escapeHTML(room.title)}</h3>
                 <p class="room-address">📍 ${escapeHTML(room.address || room.district)}</p>
+                ${schoolTag || companyTag ? `<div class="room-landmarks">${schoolTag}${companyTag}</div>` : ""}
                 <div class="room-specs">${specs}</div>
                 <div class="room-bottom">
                   <div class="price-tag">${formatVND(room.price)}<span>/tháng</span></div>
@@ -1700,7 +1911,16 @@
       const cleanHotline = cleanDigits(hotlinePhone);
       const driveUrl = buildDirectionsUrl(room, "driving");
       const walkUrl = buildDirectionsUrl(room, "walking");
-      const coords = parseCoords(room.coords, room.district, room.id);
+      const coords = parseCoords(room.coords, room.district, room.id, room.schoolShort || room.schoolName, room.companyShort || room.companyName);
+
+      const schoolLine =
+        room.schoolName || room.schoolShort
+          ? `<p style="font-size:0.9rem;color:var(--blue-600);margin-bottom:6px;">🎓 <strong>Gần trường:</strong> ${escapeHTML(room.schoolName || "")} ${room.schoolShort ? `(${escapeHTML(room.schoolShort)})` : ""}</p>`
+          : "";
+      const companyLine =
+        room.companyName || room.companyShort
+          ? `<p style="font-size:0.9rem;color:var(--amber-700);margin-bottom:10px;">🏢 <strong>Gần công ty:</strong> ${escapeHTML(room.companyName || "")} ${room.companyShort ? `(${escapeHTML(room.companyShort)})` : ""}</p>`
+          : "";
 
       document.getElementById("detailTitle").textContent = `${room.code ? `[${room.code}] ` : ""}${room.title}`;
       document.getElementById("detailModalBody").innerHTML = `
@@ -1711,13 +1931,15 @@
           <span class="spec-badge">Loại: ${escapeHTML(room.type)}</span>
           <span class="spec-badge">Cọc: ${escapeHTML(room.deposit || "1 tháng")}</span>
         </div>
-        <p style="font-size:0.92rem;color:var(--slate-700);margin-bottom:12px;">📍 <strong>Địa chỉ:</strong> ${escapeHTML(room.address || room.district)}</p>
+        <p style="font-size:0.92rem;color:var(--slate-700);margin-bottom:8px;">📍 <strong>Địa chỉ:</strong> ${escapeHTML(room.address || room.district)}</p>
+        ${schoolLine}
+        ${companyLine}
         <p style="font-size:0.93rem;color:var(--slate-600);margin-bottom:14px;">${escapeHTML(room.description || "")}</p>
 
         <div id="detailMap"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
-          <a href="${driveUrl}" target="_blank" rel="noopener" class="btn btn-orange">🧭 Dẫn đường Google Maps</a>
-          <a href="${walkUrl}" target="_blank" rel="noopener" class="btn btn-outline">🚶 Chỉ đường đi bộ</a>
+          ${driveUrl ? `<a href="${driveUrl}" target="_blank" rel="noopener" class="btn btn-orange">🧭 Dẫn đường Google Maps</a>` : ""}
+          ${walkUrl ? `<a href="${walkUrl}" target="_blank" rel="noopener" class="btn btn-outline">🚶 Chỉ đường đi bộ</a>` : ""}
           <button type="button" class="btn btn-outline" id="detailLocateBtn">📍 Lấy vị trí của tôi để dẫn đường</button>
         </div>
 
@@ -1921,7 +2143,6 @@
       showToast("Đã chuyển về tài khoản khách tham khảo.");
     });
 
-    // Quản lý chỉ dành cho Admin chính
     const accountsModal = document.getElementById("accountsModal");
     manageAccountsBtn.addEventListener("click", () => {
       if (!isPrimaryAdmin()) {
@@ -1937,7 +2158,6 @@
 
     document.getElementById("closeAccountsModal").addEventListener("click", () => accountsModal.classList.remove("open"));
 
-    // Thay đổi SĐT hotline chỉ dành cho Admin chính
     document.getElementById("hotlineForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!isPrimaryAdmin()) {
@@ -2060,6 +2280,10 @@
         price: Number(document.getElementById("postPrice").value),
         area: Number(document.getElementById("postArea").value),
         deposit: document.getElementById("postDeposit").value.trim() || "1 tháng",
+        schoolName: document.getElementById("postSchoolName").value.trim(),
+        schoolShort: document.getElementById("postSchoolShort").value.trim(),
+        companyName: document.getElementById("postCompanyName").value.trim(),
+        companyShort: document.getElementById("postCompanyShort").value.trim(),
         address: document.getElementById("postAddress").value.trim(),
         coords: document.getElementById("postCoords").value.trim(),
         image: document.getElementById("postImage").value.trim() || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
@@ -2076,13 +2300,14 @@
 
       rooms = [newRoom, ...rooms];
       persistLocal();
+      populatePlaceSuggestions();
       e.target.reset();
       delete postPhoneInput.dataset.touched;
       document.getElementById("postHost").value = PRIMARY_ADMIN.fullName;
       postPhoneInput.value = hotlinePhone;
       postModal.classList.remove("open");
       renderRooms();
-      showToast("Đã đăng phòng mới và ghim lên bản đồ!");
+      showToast("Đã đăng phòng mới kèm thông tin trường/công ty!");
     });
 
     roomsGrid.addEventListener("click", (e) => {
@@ -2098,6 +2323,7 @@
         if (confirm("Xóa tin phòng này?")) {
           rooms = rooms.filter((r) => r.id !== id);
           persistLocal();
+          populatePlaceSuggestions();
           renderRooms();
           showToast("Đã xóa tin phòng.");
         }
@@ -2175,6 +2401,7 @@
     });
 
     applyHotlineUI();
+    populatePlaceSuggestions();
     initOverviewMap();
     updateAuthUI();
   </script>
