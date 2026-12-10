@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
       --navy-950: #0a192f;
@@ -306,7 +307,7 @@
 
     .search-grid {
       display: grid;
-      grid-template-columns: 1.6fr 1fr 1fr 1fr auto;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
       gap: 12px;
       align-items: end;
     }
@@ -370,7 +371,48 @@
       color: var(--white);
     }
 
-    .catalog { padding: 38px 0 64px; }
+    /* Khu vực Bản đồ & Bán kính */
+    .map-section {
+      padding: 28px 0 8px;
+    }
+
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 18px 20px;
+    }
+
+    .map-toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .map-toolbar .field { margin-bottom: 0; }
+
+    .map-hint {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    #roomsMap {
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      z-index: 10;
+    }
+
+    .catalog { padding: 34px 0 64px; }
 
     .catalog-head {
       display: flex;
@@ -709,13 +751,14 @@
 
     @media (max-width: 1024px) {
       .nav-links { display: none; }
-      .search-grid { grid-template-columns: 1fr 1fr; }
+      .search-grid, .map-toolbar { grid-template-columns: 1fr 1fr; }
       .rooms-grid, .trust-grid { grid-template-columns: repeat(2, 1fr); }
       .bills-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
-      .search-grid, .rooms-grid, .trust-grid, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      .search-grid, .map-toolbar, .rooms-grid, .trust-grid, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      #roomsMap { height: 290px; }
     }
   </style>
 </head>
@@ -735,6 +778,7 @@
       </a>
 
       <nav class="nav-links">
+        <a href="#ban-do">Bản đồ &amp; Bán kính</a>
         <a href="#danh-sach">Danh sách phòng</a>
         <a href="#cam-ket">Cam kết dịch vụ</a>
       </nav>
@@ -771,10 +815,10 @@
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-pill">✦ Hình ảnh thực tế 100% • Giá thuê niêm yết rõ ràng</div>
+        <div class="hero-pill">✦ Hình ảnh thực tế 100% • Bản đồ &amp; lọc bán kính khu vực</div>
         <h1>Tìm không gian sống <span>tiện nghi &amp; an tâm</span> ngay hôm nay</h1>
         <p>
-          Chuyên cho thuê phòng trọ cao cấp, studio và căn hộ dịch vụ đầy đủ nội thất tại các quận trung tâm TP.HCM. Xem phòng trực tiếp, hợp đồng minh bạch, không phí môi giới.
+          Chuyên cho thuê phòng trọ cao cấp, studio và căn hộ dịch vụ đầy đủ nội thất tại các quận trung tâm TP.HCM. Xem vị trí trực tiếp trên bản đồ và lọc theo bán kính khu vực mong muốn.
         </p>
         <div class="hero-metrics">
           <div class="metric">
@@ -859,6 +903,49 @@
       </div>
     </form>
   </div>
+
+  <!-- Bản đồ & Lọc theo bán kính khu vực được chọn -->
+  <section class="container map-section" id="ban-do">
+    <div class="map-card">
+      <div class="map-toolbar">
+        <div class="field">
+          <label for="mapCenterSelect">Tâm khu vực lọc bán kính</label>
+          <select id="mapCenterSelect" class="control">
+            <option value="none">Không giới hạn bán kính (hiện tất cả)</option>
+            <option value="custom">Vị trí đã chọn trên bản đồ</option>
+            <option value="Quận 7">Khu vực Quận 7 (Nguyễn Thị Thập)</option>
+            <option value="Bình Thạnh">Khu vực Bình Thạnh (Hàng Xanh / Xô Viết)</option>
+            <option value="Quận 1">Khu vực Quận 1 (Trung tâm)</option>
+            <option value="Quận 4">Khu vực Quận 4 (Khánh Hội / Bến Vân Đồn)</option>
+            <option value="Thủ Đức">Khu vực TP. Thủ Đức (Võ Văn Ngân)</option>
+            <option value="Gò Vấp">Khu vực Gò Vấp (Phan Văn Trị)</option>
+            <option value="Tân Bình">Khu vực Tân Bình (Cộng Hòa)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="radiusSelect">Bán kính tìm kiếm</label>
+          <select id="radiusSelect" class="control">
+            <option value="1">Trong bán kính 1 km</option>
+            <option value="2">Trong bán kính 2 km</option>
+            <option value="3" selected>Trong bán kính 3 km</option>
+            <option value="5">Trong bán kính 5 km</option>
+            <option value="10">Trong bán kính 10 km</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-outline" id="clearRadiusBtn" style="height:44px;">
+          Bỏ lọc bán kính
+        </button>
+      </div>
+
+      <div class="map-hint">
+        💡 <strong>Mẹo dùng bản đồ:</strong> Chạm/nhấp vào bất kỳ điểm nào trên bản đồ để đặt tâm khu vực mới và tự động quét các phòng trong bán kính đã chọn.
+      </div>
+
+      <div id="roomsMap"></div>
+    </div>
+  </section>
 
   <main class="container catalog" id="danh-sach">
     <div class="catalog-head">
@@ -1024,6 +1111,17 @@
             <input type="text" id="postAddress" class="control" required placeholder="VD: Đường số 15, P. Tân Quy, Quận 7, TP.HCM" />
           </div>
 
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="postLat">Vĩ độ (Lat - để trống tự lấy theo quận)</label>
+              <input type="number" step="any" id="postLat" class="control" placeholder="VD: 10.7348" />
+            </div>
+            <div class="field">
+              <label for="postLng">Kinh độ (Lng - để trống tự lấy theo quận)</label>
+              <input type="number" step="any" id="postLng" class="control" placeholder="VD: 106.7217" />
+            </div>
+          </div>
+
           <div class="field">
             <label for="postImage">Link ảnh phòng (URL ảnh)</label>
             <input type="url" id="postImage" class="control" placeholder="https://..." />
@@ -1121,6 +1219,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
@@ -1155,11 +1254,21 @@
       password: ""
     };
 
-    const LS_ROOMS = "troxinh_v4_rooms";
-    const LS_SAVED = "troxinh_v4_saved";
-    const LS_LANDLORDS = "troxinh_v4_landlords";
-    const LS_ADMIN2 = "troxinh_v4_admin2";
-    const LS_SESSION = "troxinh_v4_session";
+    const DISTRICT_COORDS = {
+      "Quận 7": { lat: 10.7348, lng: 106.7217 },
+      "Bình Thạnh": { lat: 10.8015, lng: 106.7118 },
+      "Quận 1": { lat: 10.7769, lng: 106.7009 },
+      "Quận 4": { lat: 10.7618, lng: 106.7042 },
+      "Thủ Đức": { lat: 10.8494, lng: 106.7537 },
+      "Gò Vấp": { lat: 10.8387, lng: 106.6652 },
+      "Tân Bình": { lat: 10.8014, lng: 106.6526 }
+    };
+
+    const LS_ROOMS = "troxinh_v5_rooms";
+    const LS_SAVED = "troxinh_v5_saved";
+    const LS_LANDLORDS = "troxinh_v5_landlords";
+    const LS_ADMIN2 = "troxinh_v5_admin2";
+    const LS_SESSION = "troxinh_v5_session";
 
     const hasCloud = Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE_"));
     const db = hasCloud ? getFirestore(initializeApp(firebaseConfig)) : null;
@@ -1176,7 +1285,12 @@
       priceRange: "all",
       type: "all",
       sort: "newest",
-      onlySaved: false
+      onlySaved: false,
+      radiusMode: "none", // "none" | "district" | "custom"
+      radiusKm: 3,
+      centerLat: 10.7769,
+      centerLng: 106.7009,
+      centerLabel: ""
     };
 
     const roomsGrid = document.getElementById("roomsGrid");
@@ -1194,616 +1308,16 @@
     const userLabel = document.getElementById("userLabel");
     const userRolePill = document.getElementById("userRolePill");
 
-    function showToast(msg) {
-      const wrap = document.getElementById("toastWrap");
-      const el = document.createElement("div");
-      el.className = "toast";
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-
-    function escapeHTML(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatVND(amount) {
-      return Number(amount).toLocaleString("vi-VN") + "đ";
-    }
-
-    function persistLocal() {
-      localStorage.setItem(LS_ROOMS, JSON.stringify(rooms));
-      localStorage.setItem(LS_SAVED, JSON.stringify([...savedIds]));
-      localStorage.setItem(LS_LANDLORDS, JSON.stringify(landlords));
-      localStorage.setItem(LS_ADMIN2, JSON.stringify(admin2Config));
-      if (currentSession) {
-        localStorage.setItem(LS_SESSION, JSON.stringify(currentSession));
-      } else {
-        localStorage.removeItem(LS_SESSION);
-      }
-    }
-
-    function isLandlordApproved(ownerId) {
-      const found = landlords.find((l) => l.id === ownerId);
-      return Boolean(found && found.approved === true);
-    }
-
-    function canPostRooms() {
-      if (!currentSession) return false;
-      if (currentSession.role === "admin1" || currentSession.role === "admin2") return true;
-      if (currentSession.role === "landlord") return isLandlordApproved(currentSession.ownerId);
-      return false;
-    }
-
-    function isPrimaryAdmin() {
-      return currentSession?.role === "admin1";
-    }
-
-    function updateAuthUI() {
-      if (!currentSession) {
-        openLoginBtn.classList.remove("hidden");
-        openRegisterBtn.classList.remove("hidden");
-        userChip.classList.add("hidden");
-        openPostModalBtn.classList.add("hidden");
-        manageAccountsBtn.classList.add("hidden");
-      } else {
-        openLoginBtn.classList.add("hidden");
-        openRegisterBtn.classList.add("hidden");
-        userChip.classList.remove("hidden");
-        userLabel.textContent = currentSession.accountName;
-
-        if (currentSession.role === "admin1" || currentSession.role === "admin2") {
-          userRolePill.textContent = currentSession.role === "admin1" ? "Admin chính" : "Admin 2";
-          userRolePill.className = "role-pill role-admin";
-        } else if (isLandlordApproved(currentSession.ownerId)) {
-          userRolePill.textContent = "Đã duyệt quyền";
-          userRolePill.className = "role-pill role-landlord";
-        } else {
-          userRolePill.textContent = "Chờ duyệt quyền";
-          userRolePill.className = "role-pill role-pending";
-        }
-
-        openPostModalBtn.classList.toggle("hidden", !canPostRooms());
-        manageAccountsBtn.classList.toggle("hidden", !isPrimaryAdmin());
-      }
-
-      renderRooms();
-      renderLandlordsManagement();
-    }
-
-    function updateSavedUI() {
-      savedCountBadge.textContent = String(savedIds.size);
-      savedFilterBtn.classList.toggle("active-tab", state.onlySaved);
-      persistLocal();
-    }
-
-    function getFilteredRooms() {
-      const kw = state.keyword.trim().toLowerCase();
-      const dist = state.district.trim().toLowerCase();
-
-      const list = rooms.filter((room) => {
-        if (state.onlySaved && !savedIds.has(room.id)) return false;
-        if (dist && !room.district.toLowerCase().includes(dist) && !room.address.toLowerCase().includes(dist)) return false;
-        if (kw) {
-          const hay = `${room.code || ""} ${room.title} ${room.address} ${room.district} ${room.type} ${room.description}`.toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
-        if (state.priceRange !== "all") {
-          const [minP, maxP] = state.priceRange.split("-").map(Number);
-          if (room.price < minP || room.price > maxP) return false;
-        }
-        if (state.type !== "all" && room.type !== state.type) return false;
-        return true;
-      });
-
-      if (state.sort === "price-asc") list.sort((a, b) => a.price - b.price);
-      else if (state.sort === "price-desc") list.sort((a, b) => b.price - a.price);
-      else if (state.sort === "area-desc") list.sort((a, b) => b.area - a.area);
-
-      return list;
-    }
-
-    function renderRooms() {
-      totalRoomsStat.textContent = String(rooms.length);
-      updateSavedUI();
-
-      const filtered = getFilteredRooms();
-      catalogHeading.textContent = state.onlySaved
-        ? "Danh sách phòng đã lưu"
-        : state.district
-        ? `Phòng & Căn hộ tại ${state.district}`
-        : "Phòng & Căn hộ đang mở thuê";
-
-      catalogSubheading.textContent = `Hiển thị ${filtered.length} phòng phù hợp trên tổng số ${rooms.length} phòng`;
-
-      if (!filtered.length) {
-        roomsGrid.innerHTML = `
-          <div class="empty-state">
-            <h3>Chưa có phòng phù hợp</h3>
-            <p>${rooms.length === 0 ? "Hiện chưa có phòng nào được đăng lên hệ thống." : "Hãy thử chọn khu vực khác hoặc đặt lại bộ lọc tìm kiếm."}</p>
-            ${rooms.length > 0 ? `<button type="button" class="btn btn-navy" id="emptyResetBtn">Xem tất cả phòng</button>` : ""}
-          </div>
-        `;
-        const btn = document.getElementById("emptyResetBtn");
-        if (btn) btn.addEventListener("click", resetFilters);
-        return;
-      }
-
-      roomsGrid.innerHTML = filtered
-        .map((room) => {
-          const isSaved = savedIds.has(room.id);
-          const canDeleteThis =
-            isPrimaryAdmin() ||
-            currentSession?.role === "admin2" ||
-            (currentSession?.ownerId && room.ownerId === currentSession.ownerId && isLandlordApproved(currentSession.ownerId));
-
-          const specs = [
-            `<span class="spec-badge">📐 ${escapeHTML(room.area)} m²</span>`,
-            ...(room.amenities || []).slice(0, 3).map((a) => `<span class="spec-badge">${escapeHTML(a)}</span>`)
-          ].join("");
-
-          return `
-            <article class="room-card">
-              <div class="room-thumb">
-                <img src="${escapeHTML(room.image || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80")}" alt="${escapeHTML(room.title)}" loading="lazy" />
-                <div class="room-tags">
-                  <span class="tag tag-navy">${escapeHTML(room.type)}</span>
-                  <span class="tag tag-green">Còn trống</span>
-                  ${room.code ? `<span class="tag tag-code">${escapeHTML(room.code)}</span>` : ""}
-                </div>
-                <button type="button" class="fav-btn ${isSaved ? "active" : ""}" data-fav-id="${escapeHTML(room.id)}">
-                  ${isSaved ? "♥" : "♡"}
-                </button>
-              </div>
-              <div class="room-content">
-                <div class="room-district">${escapeHTML(room.district)}</div>
-                <h3 class="room-title">${escapeHTML(room.title)}</h3>
-                <p class="room-address">📍 ${escapeHTML(room.address)}</p>
-                <div class="room-specs">${specs}</div>
-                <div class="room-bottom">
-                  <div class="price-tag">${formatVND(room.price)}<span>/tháng</span></div>
-                  <div style="display:flex;gap:6px;align-items:center;">
-                    ${canDeleteThis ? `<button type="button" class="btn btn-danger" data-delete-id="${escapeHTML(room.id)}">Xóa</button>` : ""}
-                    <button type="button" class="btn btn-navy" data-detail-id="${escapeHTML(room.id)}">Xem chi tiết</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    function openDetailModal(roomId) {
-      const room = rooms.find((r) => r.id === roomId);
-      if (!room) return;
-      const cleanPhone = String(room.phone || "").replace(/\D/g, "");
-      document.getElementById("detailTitle").textContent = `${room.code ? `[${room.code}] ` : ""}${room.title}`;
-      document.getElementById("detailModalBody").innerHTML = `
-        <img src="${escapeHTML(room.image || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80")}" class="detail-img" alt="${escapeHTML(room.title)}" />
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
-          <div class="price-tag" style="font-size:1.35rem;">${formatVND(room.price)}<span>/tháng</span></div>
-          <span class="spec-badge">📐 ${escapeHTML(room.area)} m²</span>
-          <span class="spec-badge">Loại: ${escapeHTML(room.type)}</span>
-          <span class="spec-badge">Cọc: ${escapeHTML(room.deposit || "1 tháng")}</span>
-        </div>
-        <p style="font-size:0.92rem;color:var(--slate-700);margin-bottom:12px;">📍 <strong>Địa chỉ:</strong> ${escapeHTML(room.address)}</p>
-        <p style="font-size:0.93rem;color:var(--slate-600);margin-bottom:14px;">${escapeHTML(room.description || "")}</p>
-        <div class="bills-grid">
-          <div class="bill-item"><span>Giá điện</span><strong>${escapeHTML(room.electric || "3.800đ/kWh")}</strong></div>
-          <div class="bill-item"><span>Giá nước</span><strong>${escapeHTML(room.water || "100.000đ/người")}</strong></div>
-          <div class="bill-item"><span>Gửi xe</span><strong>${escapeHTML(room.parking || "150.000đ/xe")}</strong></div>
-          <div class="bill-item"><span>Wifi / Rác</span><strong>Miễn phí</strong></div>
-        </div>
-        <div class="room-specs" style="margin-bottom:18px;">
-          ${(room.amenities || []).map((a) => `<span class="spec-badge">✓ ${escapeHTML(a)}</span>`).join("")}
-        </div>
-        <div class="cta-contact-box">
-          <div>
-            <div style="font-size:0.78rem;color:var(--blue-600);font-weight:700;">Tư vấn &amp; Đặt lịch xem phòng</div>
-            <div style="font-weight:800;font-size:1rem;color:var(--navy-950);">${escapeHTML(room.host)} • ${escapeHTML(room.phone)}</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="https://zalo.me/${cleanPhone}" target="_blank" rel="noopener" class="btn btn-zalo">Nhắn Zalo</a>
-            <a href="tel:${cleanPhone}" class="btn btn-orange" style="text-decoration:none;">Gọi ngay</a>
-          </div>
-        </div>
-      `;
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function resetFilters() {
-      state.keyword = "";
-      state.district = "";
-      state.priceRange = "all";
-      state.type = "all";
-      state.onlySaved = false;
-      document.getElementById("keywordInput").value = "";
-      document.getElementById("districtSelect").value = "";
-      document.getElementById("priceSelect").value = "all";
-      document.getElementById("typeSelect").value = "all";
-      document.querySelectorAll(".d-pill").forEach((p) => p.classList.toggle("active", p.dataset.dist === ""));
-      renderRooms();
-    }
-
-    const authModal = document.getElementById("authModal");
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-
-    function switchAuthTab(mode) {
-      const isLogin = mode === "login";
-      tabLogin.classList.toggle("active", isLogin);
-      tabRegister.classList.toggle("active", !isLogin);
-      loginForm.classList.toggle("hidden", !isLogin);
-      registerForm.classList.toggle("hidden", isLogin);
-    }
-
-    openLoginBtn.addEventListener("click", () => {
-      switchAuthTab("login");
-      authModal.classList.add("open");
-    });
-
-    openRegisterBtn.addEventListener("click", () => {
-      switchAuthTab("register");
-      authModal.classList.add("open");
-    });
-
-    tabLogin.addEventListener("click", () => switchAuthTab("login"));
-    tabRegister.addEventListener("click", () => switchAuthTab("register"));
-    document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.remove("open"));
-
-    registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const phone = document.getElementById("regPhone").value.trim();
-      const pass = document.getElementById("regPassword").value;
-      const confirmPass = document.getElementById("regConfirmPassword").value;
-
-      if (pass !== confirmPass) {
-        showToast("Mật khẩu và Nhập lại mật khẩu không giống nhau!");
-        return;
-      }
-
-      if (email === PRIMARY_ADMIN.username.toLowerCase() || (admin2Config.username && email === admin2Config.username.toLowerCase())) {
-        showToast("Tài khoản này trùng với tài khoản quản trị hệ thống.");
-        return;
-      }
-
-      if (landlords.some((item) => item.email.toLowerCase() === email)) {
-        showToast("Gmail này đã được đăng ký tài khoản cho thuê.");
-        return;
-      }
-
-      const newLandlord = {
-        id: "landlord-" + Date.now(),
-        email,
-        phone,
-        password: pass,
-        approved: false,
-        createdAt: new Date().toISOString()
-      };
-
-      landlords = [newLandlord, ...landlords];
-      if (hasCloud && db) {
-        await setDoc(doc(db, "landlords", newLandlord.id), newLandlord).catch(() => {});
-      }
-
-      persistLocal();
-      renderLandlordsManagement();
-      registerForm.reset();
-      switchAuthTab("login");
-      document.getElementById("loginIdentifier").value = email;
-      showToast("Đăng ký thành công! Tài khoản đang chờ Admin duyệt quyền đăng tin.");
-    });
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
-
-      if (identifier === PRIMARY_ADMIN.username.toLowerCase() && password === PRIMARY_ADMIN.password) {
-        currentSession = { role: "admin1", ownerId: "admin1", accountName: PRIMARY_ADMIN.username };
-        persistLocal();
-        updateAuthUI();
-        loginForm.reset();
-        authModal.classList.remove("open");
-        showToast("Đăng nhập tài khoản Admin chính thành công!");
-        return;
-      }
-
-      if (
-        admin2Config.username &&
-        admin2Config.password &&
-        identifier === admin2Config.username.trim().toLowerCase() &&
-        password === admin2Config.password
-      ) {
-        currentSession = { role: "admin2", ownerId: "admin2", accountName: admin2Config.username };
-        persistLocal();
-        updateAuthUI();
-        loginForm.reset();
-        authModal.classList.remove("open");
-        showToast("Đăng nhập tài khoản Admin 2 thành công!");
-        return;
-      }
-
-      const foundLandlord = landlords.find(
-        (item) => item.email.toLowerCase() === identifier && item.password === password
-      );
-
-      if (foundLandlord) {
-        currentSession = {
-          role: "landlord",
-          ownerId: foundLandlord.id,
-          accountName: foundLandlord.email
-        };
-        persistLocal();
-        updateAuthUI();
-        loginForm.reset();
-        authModal.classList.remove("open");
-        if (foundLandlord.approved) {
-          showToast("Đăng nhập thành công! Bạn đã được duyệt quyền đăng phòng.");
-        } else {
-          showToast("Tài khoản đang chờ Admin duyệt quyền mới có thể đăng phòng.");
-        }
-        return;
-      }
-
-      showToast("Sai tài khoản/Gmail hoặc mật khẩu.");
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentSession = null;
-      persistLocal();
-      updateAuthUI();
-      showToast("Đã đăng xuất.");
-    });
-
-    const accountsModal = document.getElementById("accountsModal");
-    manageAccountsBtn.addEventListener("click", () => {
-      document.getElementById("admin2User").value = admin2Config.username || "";
-      document.getElementById("admin2Pass").value = admin2Config.password || "";
-      renderLandlordsManagement();
-      accountsModal.classList.add("open");
-    });
-
-    document.getElementById("closeAccountsModal").addEventListener("click", () => accountsModal.classList.remove("open"));
-
-    document.getElementById("admin2Form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isPrimaryAdmin()) return;
-      admin2Config = {
-        username: document.getElementById("admin2User").value.trim(),
-        password: document.getElementById("admin2Pass").value
-      };
-      if (hasCloud && db) {
-        await setDoc(doc(db, "config", "admin2"), admin2Config).catch(() => {});
-      }
-      persistLocal();
-      showToast(admin2Config.username ? "Đã lưu cấu hình Admin 2." : "Đã để trống tài khoản Admin 2.");
-    });
-
-    function renderLandlordsManagement() {
-      const box = document.getElementById("landlordsListContainer");
-      if (!box) return;
-      if (!landlords.length) {
-        box.innerHTML = `<p style="font-size:0.86rem;color:var(--slate-500);">Chưa có tài khoản người cho thuê nào đăng ký.</p>`;
-        return;
-      }
-
-      box.innerHTML = landlords
-        .map(
-          (item) => `
-          <div class="account-card">
-            <div>
-              <strong style="font-size:0.88rem;">${escapeHTML(item.email)}</strong>
-              <div style="font-size:0.78rem;color:var(--slate-600);">
-                SĐT: ${escapeHTML(item.phone)} • Trạng thái: <strong>${item.approved ? "Đã duyệt quyền" : "Chờ duyệt quyền"}</strong>
-              </div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn ${item.approved ? "btn-outline" : "btn-success"}" data-toggle-approve="${escapeHTML(item.id)}">
-                ${item.approved ? "Thu hồi quyền" : "Duyệt quyền"}
-              </button>
-              <button type="button" class="btn btn-danger" data-delete-landlord="${escapeHTML(item.id)}">Xóa</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    document.getElementById("landlordsListContainer").addEventListener("click", async (e) => {
-      if (!isPrimaryAdmin()) return;
-      const approveBtn = e.target.closest("[data-toggle-approve]");
-      if (approveBtn) {
-        const id = approveBtn.getAttribute("data-toggle-approve");
-        landlords = landlords.map((item) => (item.id === id ? { ...item, approved: !item.approved } : item));
-        const target = landlords.find((item) => item.id === id);
-        if (hasCloud && db && target) {
-          await updateDoc(doc(db, "landlords", id), { approved: target.approved }).catch(() => {});
-        }
-        persistLocal();
-        renderLandlordsManagement();
-        renderRooms();
-        showToast(target?.approved ? "Đã duyệt quyền đăng phòng cho tài khoản này." : "Đã thu hồi quyền đăng phòng.");
-        return;
-      }
-
-      const delBtn = e.target.closest("[data-delete-landlord]");
-      if (delBtn) {
-        const id = delBtn.getAttribute("data-delete-landlord");
-        landlords = landlords.filter((item) => item.id !== id);
-        if (hasCloud && db) {
-          await deleteDoc(doc(db, "landlords", id)).catch(() => {});
-        }
-        persistLocal();
-        renderLandlordsManagement();
-        showToast("Đã xóa tài khoản.");
-      }
-    });
-
-    const postModal = document.getElementById("postModal");
-    openPostModalBtn.addEventListener("click", () => {
-      if (!canPostRooms()) {
-        showToast("Tài khoản của bạn chưa được Admin duyệt quyền đăng phòng.");
-        return;
-      }
-      postModal.classList.add("open");
-    });
-
-    document.getElementById("closePostModal").addEventListener("click", () => postModal.classList.remove("open"));
-    document.getElementById("cancelPostBtn").addEventListener("click", () => postModal.classList.remove("open"));
-
-    document.getElementById("postRoomForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!canPostRooms()) {
-        showToast("Bạn chưa được duyệt quyền đăng phòng.");
-        return;
-      }
-
-      const selectedAmenities = [...document.querySelectorAll("#postAmenitiesGroup input:checked")].map((i) => i.value);
-      const newRoom = {
-        id: "room-" + Date.now(),
-        code: document.getElementById("postCode").value.trim().toUpperCase(),
-        type: document.getElementById("postType").value,
-        district: document.getElementById("postDistrict").value,
-        title: document.getElementById("postTitle").value.trim(),
-        price: Number(document.getElementById("postPrice").value),
-        area: Number(document.getElementById("postArea").value),
-        deposit: document.getElementById("postDeposit").value.trim() || "1 tháng",
-        address: document.getElementById("postAddress").value.trim(),
-        image: document.getElementById("postImage").value.trim() || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
-        host: document.getElementById("postHost").value.trim(),
-        phone: document.getElementById("postPhone").value.trim(),
-        parking: document.getElementById("postParking").value.trim() || "150.000đ/xe",
-        electric: document.getElementById("postElec").value.trim() || "3.800đ/kWh",
-        water: document.getElementById("postWater").value.trim() || "100.000đ/người",
-        amenities: selectedAmenities,
-        description: document.getElementById("postDesc").value.trim(),
-        ownerId: currentSession.ownerId,
-        createdAtMs: Date.now()
-      };
-
-      rooms = [newRoom, ...rooms];
-      if (hasCloud && db) {
-        await setDoc(doc(db, "rooms", newRoom.id), { ...newRoom, createdAt: serverTimestamp() }).catch(() => {});
-      }
-
-      persistLocal();
-      e.target.reset();
-      postModal.classList.remove("open");
-      renderRooms();
-      showToast("Đã đăng phòng mới lên hệ thống!");
-    });
-
-    roomsGrid.addEventListener("click", async (e) => {
-      const delBtn = e.target.closest("[data-delete-id]");
-      if (delBtn) {
-        const id = delBtn.getAttribute("data-delete-id");
-        const target = rooms.find((r) => r.id === id);
-        const allowed =
-          isPrimaryAdmin() ||
-          currentSession?.role === "admin2" ||
-          (currentSession?.ownerId && target?.ownerId === currentSession.ownerId && isLandlordApproved(currentSession.ownerId));
-        if (!allowed) return;
-        if (confirm("Xóa tin phòng này?")) {
-          rooms = rooms.filter((r) => r.id !== id);
-          if (hasCloud && db) {
-            await deleteDoc(doc(db, "rooms", id)).catch(() => {});
-          }
-          persistLocal();
-          renderRooms();
-          showToast("Đã xóa tin phòng.");
-        }
-        return;
-      }
-
-      const favBtn = e.target.closest("[data-fav-id]");
-      if (favBtn) {
-        const id = favBtn.getAttribute("data-fav-id");
-        if (savedIds.has(id)) {
-          savedIds.delete(id);
-          showToast("Đã bỏ lưu phòng.");
-        } else {
-          savedIds.add(id);
-          showToast("Đã lưu phòng.");
-        }
-        renderRooms();
-        return;
-      }
-
-      const detailBtn = e.target.closest("[data-detail-id]");
-      if (detailBtn) openDetailModal(detailBtn.getAttribute("data-detail-id"));
-    });
-
-    if (hasCloud && db) {
-      onSnapshot(query(collection(db, "rooms"), orderBy("createdAtMs", "desc")), (snap) => {
-        rooms = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        persistLocal();
-        renderRooms();
-      });
-
-      onSnapshot(collection(db, "landlords"), (snap) => {
-        landlords = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        persistLocal();
-        renderLandlordsManagement();
-        updateAuthUI();
-      });
-    }
-
-    document.getElementById("filterForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.keyword = document.getElementById("keywordInput").value;
-      state.district = document.getElementById("districtSelect").value;
-      state.priceRange = document.getElementById("priceSelect").value;
-      state.type = document.getElementById("typeSelect").value;
-      renderRooms();
-    });
-
-    document.getElementById("keywordInput").addEventListener("input", (e) => {
-      state.keyword = e.target.value;
-      renderRooms();
-    });
-
-    ["districtSelect", "priceSelect", "typeSelect"].forEach((id) => {
-      document.getElementById(id).addEventListener("change", (e) => {
-        if (id === "districtSelect") state.district = e.target.value;
-        if (id === "priceSelect") state.priceRange = e.target.value;
-        if (id === "typeSelect") state.type = e.target.value;
-        renderRooms();
-      });
-    });
-
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      state.sort = e.target.value;
-      renderRooms();
-    });
-
-    document.querySelectorAll(".d-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        state.district = pill.dataset.dist || "";
-        document.getElementById("districtSelect").value = state.district;
-        document.querySelectorAll(".d-pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        renderRooms();
-      });
-    });
-
-    document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
-    savedFilterBtn.addEventListener("click", () => {
-      state.onlySaved = !state.onlySaved;
-      renderRooms();
-    });
-
-    document.getElementById("closeDetailModal").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
-
-    updateAuthUI();
-  </script>
-</body>
-</html>
+    // Khởi tạo bản đồ Leaflet
+    const map = L.map("roomsMap").setView([10.7769, 106.7009], 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+    let radiusCircle = null;
+    let centerMarker = null;
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R
