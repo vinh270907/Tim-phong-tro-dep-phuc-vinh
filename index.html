@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
       --navy-950: #0a192f;
@@ -155,6 +156,7 @@
       padding: 8px 14px;
       border: 1px solid transparent;
       transition: all 0.16s ease;
+      text-decoration: none;
     }
 
     .btn-outline {
@@ -193,7 +195,6 @@
     .btn-zalo {
       background: #0068ff;
       color: var(--white);
-      text-decoration: none;
     }
 
     .btn-success {
@@ -369,7 +370,7 @@
       color: var(--white);
     }
 
-    .catalog { padding: 38px 0 64px; }
+    .catalog { padding: 38px 0 40px; }
 
     .catalog-head {
       display: flex;
@@ -489,6 +490,47 @@
     .price-tag { font-size: 1.2rem; font-weight: 800; color: var(--navy-900); }
     .price-tag span { font-size: 0.78rem; font-weight: 500; color: var(--slate-500); }
 
+    /* Khu vực Bản đồ tổng quan */
+    .map-section {
+      padding: 0 0 52px;
+    }
+
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .map-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .map-header h2 { font-size: 1.25rem; font-weight: 800; color: var(--navy-950); }
+    .map-header p { font-size: 0.84rem; color: var(--slate-500); }
+
+    #overviewMap {
+      width: 100%;
+      height: 380px;
+      z-index: 10;
+    }
+
+    #detailMap {
+      width: 100%;
+      height: 230px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 14px;
+      z-index: 10;
+    }
+
     .trust-section {
       background: var(--white);
       border-top: 1px solid var(--slate-200);
@@ -532,7 +574,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--white);
@@ -543,7 +585,7 @@
     .modal-header {
       position: sticky;
       top: 0;
-      z-index: 5;
+      z-index: 25;
       background: var(--white);
       padding: 18px 22px;
       border-bottom: 1px solid var(--slate-200);
@@ -606,7 +648,7 @@
 
     .detail-img {
       width: 100%;
-      height: 280px;
+      height: 260px;
       object-fit: cover;
       border-radius: var(--radius-lg);
       margin-bottom: 16px;
@@ -639,7 +681,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -735,6 +777,7 @@
 
       <nav class="nav-links">
         <a href="#danh-sach">Danh sách phòng</a>
+        <a href="#ban-do-tong-quan">Bản đồ &amp; Dẫn đường</a>
         <a href="#cam-ket">Cam kết dịch vụ</a>
       </nav>
 
@@ -770,10 +813,10 @@
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-pill">✦ Hình ảnh thực tế 100% • Giá thuê niêm yết rõ ràng</div>
+        <div class="hero-pill">✦ Hình ảnh thực tế 100% • Bản đồ &amp; Dẫn đường trực tiếp</div>
         <h1>Tìm không gian sống <span>tiện nghi &amp; an tâm</span> ngay hôm nay</h1>
         <p>
-          Chuyên cho thuê phòng trọ cao cấp, studio và căn hộ dịch vụ đầy đủ nội thất tại các quận trung tâm TP.HCM. Xem phòng trực tiếp, hợp đồng minh bạch, không phí môi giới.
+          Chuyên cho thuê phòng trọ cao cấp, studio và căn hộ dịch vụ đầy đủ nội thất tại các quận trung tâm TP.HCM. Xem vị trí trên bản đồ, dẫn đường xem phòng nhanh chóng, không phí môi giới.
         </p>
         <div class="hero-metrics">
           <div class="metric">
@@ -880,6 +923,22 @@
     <div class="rooms-grid" id="roomsGrid"></div>
   </main>
 
+  <!-- Bản đồ tổng quan -->
+  <section class="container map-section" id="ban-do-tong-quan">
+    <div class="map-card">
+      <div class="map-header">
+        <div>
+          <h2>Bản đồ vị trí phòng cho thuê</h2>
+          <p id="mapSummaryText">Nhấn vào từng điểm ghim trên bản đồ để xem giá, địa chỉ và mở dẫn đường.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="locateMeOverviewBtn">
+          📍 Vị trí của tôi
+        </button>
+      </div>
+      <div id="overviewMap"></div>
+    </div>
+  </section>
+
   <section class="trust-section" id="cam-ket">
     <div class="container">
       <div class="trust-grid">
@@ -892,8 +951,8 @@
           <p>Hệ thống khóa vân tay, camera giám sát 24/7, bãi giữ xe rộng rãi và không chung chủ, đảm bảo sự riêng tư tối đa cho cư dân.</p>
         </div>
         <div class="trust-card">
-          <h3>3. Hỗ trợ xem phòng tận nơi miễn phí</h3>
-          <p>Đặt lịch xem phòng linh hoạt theo khung giờ rảnh của bạn, tư vấn chọn phòng phù hợp ngân sách hoàn toàn không thu phí môi giới.</p>
+          <h3>3. Bản đồ &amp; Dẫn đường xem phòng tiện lợi</h3>
+          <p>Xem vị trí trực tiếp trên bản đồ và mở chỉ đường Google Maps tới từng phòng nhanh chóng, không thu phí môi giới.</p>
         </div>
       </div>
     </div>
@@ -950,7 +1009,7 @@
     </div>
   </div>
 
-  <!-- Modal Chi tiết phòng -->
+  <!-- Modal Chi tiết phòng + Bản đồ + Dẫn đường -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1018,9 +1077,15 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="postAddress">Địa chỉ chi tiết *</label>
-            <input type="text" id="postAddress" class="control" required placeholder="VD: Đường số 15, P. Tân Quy, Quận 7, TP.HCM" />
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="postAddress">Địa chỉ chi tiết *</label>
+              <input type="text" id="postAddress" class="control" required placeholder="VD: Đường số 15, P. Tân Quy, Quận 7, TP.HCM" />
+            </div>
+            <div class="field">
+              <label for="postCoords">Tọa độ bản đồ (tùy chọn)</label>
+              <input type="text" id="postCoords" class="control" placeholder="VD: 10.7326, 106.7218 (để trống tự lấy theo quận)" />
+            </div>
           </div>
 
           <div class="field">
@@ -1128,6 +1193,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const PRIMARY_ADMIN = {
       username: "vinh270907",
@@ -1141,11 +1207,21 @@
       password: ""
     };
 
-    const LS_ROOMS = "troxinh_v5_rooms";
-    const LS_SAVED = "troxinh_v5_saved";
-    const LS_LANDLORDS = "troxinh_v5_landlords";
-    const LS_ADMIN2 = "troxinh_v5_admin2";
-    const LS_SESSION = "troxinh_v5_session";
+    const DISTRICT_COORDS = {
+      "Quận 7": [10.7348, 106.7218],
+      "Bình Thạnh": [10.8106, 106.7091],
+      "Quận 1": [10.7769, 106.7009],
+      "Quận 4": [10.7641, 106.7056],
+      "Thủ Đức": [10.8494, 106.7537],
+      "Gò Vấp": [10.8387, 106.6652],
+      "Tân Bình": [10.8015, 106.6526]
+    };
+
+    const LS_ROOMS = "troxinh_v6_rooms";
+    const LS_SAVED = "troxinh_v6_saved";
+    const LS_LANDLORDS = "troxinh_v6_landlords";
+    const LS_ADMIN2 = "troxinh_v6_admin2";
+    const LS_SESSION = "troxinh_v6_session";
 
     function safeLoadJSON(key, fallback) {
       try {
@@ -1161,6 +1237,12 @@
     let landlords = safeLoadJSON(LS_LANDLORDS, []);
     let admin2Config = safeLoadJSON(LS_ADMIN2, { ...INITIAL_ADMIN_2 });
     let currentSession = safeLoadJSON(LS_SESSION, null);
+    let userLocation = null;
+
+    let overviewMap = null;
+    let overviewMarkersLayer = null;
+    let userMarker = null;
+    let detailMapInstance = null;
 
     const state = {
       keyword: "",
@@ -1207,6 +1289,36 @@
       return Number(amount || 0).toLocaleString("vi-VN") + "đ";
     }
 
+    function parseCoords(rawCoords, district, seedId) {
+      if (rawCoords) {
+        const parts = String(rawCoords).split(",").map((n) => parseFloat(n.trim()));
+        if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+          return [parts[0], parts[1]];
+        }
+      }
+      const base = DISTRICT_COORDS[district] || [10.7769, 106.7009];
+      let hash = 0;
+      const str = String(seedId || district || "tx");
+      for (let i = 0; i < str.length; i++) hash = (hash * 31 + str.charCodeAt(i)) % 1000;
+      const latOffset = ((hash % 40) - 20) * 0.0004;
+      const lngOffset = ((Math.floor(hash / 40) % 40) - 20) * 0.0004;
+      return [Number((base[0] + latOffset).toFixed(6)), Number((base[1] + lngOffset).toFixed(6))];
+    }
+
+    function buildDirectionsUrl(room, travelMode) {
+      const coords = parseCoords(room.coords, room.district, room.id);
+      const dest = room.address ? `${room.address}, TP.HCM` : `${coords[0]},${coords[1]}`;
+      const params = new URLSearchParams({
+        api: "1",
+        destination: dest,
+        travelmode: travelMode || "driving"
+      });
+      if (userLocation) {
+        params.set("origin", `${userLocation.lat},${userLocation.lng}`);
+      }
+      return `https://www.google.com/maps/dir/?${params.toString()}`;
+    }
+
     function persistLocal() {
       try {
         localStorage.setItem(LS_ROOMS, JSON.stringify(rooms));
@@ -1219,7 +1331,7 @@
           localStorage.removeItem(LS_SESSION);
         }
       } catch {
-        // Bỏ qua nếu trình duyệt chặn lưu trữ cục bộ
+        // Bỏ qua nếu trình duyệt chặn lưu trữ
       }
     }
 
@@ -1305,11 +1417,93 @@
       return list;
     }
 
+    function initOverviewMap() {
+      if (!window.L || overviewMap) return;
+      overviewMap = L.map("overviewMap").setView([10.7769, 106.7009], 12);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(overviewMap);
+      overviewMarkersLayer = L.layerGroup().addTo(overviewMap);
+      updateOverviewMapMarkers(getFilteredRooms());
+    }
+
+    function updateOverviewMapMarkers(list) {
+      const summary = document.getElementById("mapSummaryText");
+      if (summary) {
+        summary.textContent = list.length
+          ? `Đang hiển thị ${list.length} vị trí phòng trên bản đồ. Nhấn vào điểm ghim để xem chi tiết & dẫn đường.`
+          : "Chưa có phòng nào để ghim trên bản đồ. Hãy đăng phòng hoặc đổi bộ lọc.";
+      }
+      if (!overviewMap || !overviewMarkersLayer) return;
+
+      overviewMarkersLayer.clearLayers();
+      const bounds = [];
+
+      list.forEach((room) => {
+        const coords = parseCoords(room.coords, room.district, room.id);
+        bounds.push(coords);
+        const dirUrl = buildDirectionsUrl(room, "driving");
+        const marker = L.marker(coords).addTo(overviewMarkersLayer);
+        marker.bindPopup(`
+          <div style="min-width:190px;font-family:'Be Vietnam Pro',sans-serif;">
+            <div style="font-weight:700;font-size:0.9rem;color:#0f294a;margin-bottom:4px;">${escapeHTML(room.title)}</div>
+            <div style="font-size:0.8rem;color:#ea580c;font-weight:700;margin-bottom:4px;">${formatVND(room.price)}/tháng • ${escapeHTML(room.district)}</div>
+            <div style="font-size:0.76rem;color:#475569;margin-bottom:8px;">${escapeHTML(room.address)}</div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" onclick="window.__openRoomDetail('${escapeHTML(room.id)}')" style="padding:4px 8px;border:none;border-radius:6px;background:#0f294a;color:#fff;font-size:0.75rem;font-weight:600;cursor:pointer;">Chi tiết</button>
+              <a href="${dirUrl}" target="_blank" rel="noopener" style="padding:4px 8px;border-radius:6px;background:#ea580c;color:#fff;font-size:0.75rem;font-weight:600;text-decoration:none;">Dẫn đường</a>
+            </div>
+          </div>
+        `);
+      });
+
+      if (userLocation) {
+        bounds.push([userLocation.lat, userLocation.lng]);
+      }
+
+      if (bounds.length > 0) {
+        overviewMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+      }
+    }
+
+    function requestUserLocation(callback) {
+      if (!navigator.geolocation) {
+        showToast("Trình duyệt không hỗ trợ định vị GPS.");
+        if (callback) callback(null);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (overviewMap) {
+            if (userMarker) overviewMap.removeLayer(userMarker);
+            userMarker = L.circleMarker([userLocation.lat, userLocation.lng], {
+              radius: 8,
+              color: "#1d4ed8",
+              fillColor: "#3b82f6",
+              fillOpacity: 0.9
+            }).addTo(overviewMap).bindPopup("Vị trí hiện tại của bạn");
+            overviewMap.setView([userLocation.lat, userLocation.lng], 14);
+          }
+          showToast("Đã cập nhật vị trí hiện tại để dẫn đường!");
+          if (callback) callback(userLocation);
+        },
+        () => {
+          showToast("Không lấy được vị trí GPS (vẫn có thể mở Google Maps dẫn đường theo địa chỉ).");
+          if (callback) callback(null);
+        }
+      );
+    }
+
+    document.getElementById("locateMeOverviewBtn").addEventListener("click", () => requestUserLocation());
+
     function renderRooms() {
       totalRoomsStat.textContent = String(rooms.length);
       updateSavedUI();
 
       const filtered = getFilteredRooms();
+      updateOverviewMapMarkers(filtered);
+
       catalogHeading.textContent = state.onlySaved
         ? "Danh sách phòng đã lưu"
         : state.district
@@ -1380,6 +1574,10 @@
       const room = rooms.find((r) => r.id === roomId);
       if (!room) return;
       const cleanPhone = String(room.phone || PRIMARY_ADMIN.phone).replace(/\D/g, "");
+      const driveUrl = buildDirectionsUrl(room, "driving");
+      const walkUrl = buildDirectionsUrl(room, "walking");
+      const coords = parseCoords(room.coords, room.district, room.id);
+
       document.getElementById("detailTitle").textContent = `${room.code ? `[${room.code}] ` : ""}${room.title}`;
       document.getElementById("detailModalBody").innerHTML = `
         <img src="${escapeHTML(room.image || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80")}" class="detail-img" alt="${escapeHTML(room.title)}" />
@@ -1391,6 +1589,14 @@
         </div>
         <p style="font-size:0.92rem;color:var(--slate-700);margin-bottom:12px;">📍 <strong>Địa chỉ:</strong> ${escapeHTML(room.address)}</p>
         <p style="font-size:0.93rem;color:var(--slate-600);margin-bottom:14px;">${escapeHTML(room.description || "")}</p>
+
+        <div id="detailMap"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <a href="${driveUrl}" target="_blank" rel="noopener" class="btn btn-orange">🧭 Dẫn đường Google Maps</a>
+          <a href="${walkUrl}" target="_blank" rel="noopener" class="btn btn-outline">🚶 Chỉ đường đi bộ</a>
+          <button type="button" class="btn btn-outline" id="detailLocateBtn">📍 Lấy vị trí của tôi để dẫn đường</button>
+        </div>
+
         <div class="bills-grid">
           <div class="bill-item"><span>Giá điện</span><strong>${escapeHTML(room.electric || "3.800đ/kWh")}</strong></div>
           <div class="bill-item"><span>Giá nước</span><strong>${escapeHTML(room.water || "100.000đ/người")}</strong></div>
@@ -1407,12 +1613,33 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="https://zalo.me/${cleanPhone}" target="_blank" rel="noopener" class="btn btn-zalo">Nhắn Zalo</a>
-            <a href="tel:${cleanPhone}" class="btn btn-orange" style="text-decoration:none;">Gọi ngay</a>
+            <a href="tel:${cleanPhone}" class="btn btn-orange">Gọi ngay</a>
           </div>
         </div>
       `;
+
       document.getElementById("detailModal").classList.add("open");
+
+      setTimeout(() => {
+        if (detailMapInstance) {
+          detailMapInstance.remove();
+          detailMapInstance = null;
+        }
+        if (window.L) {
+          detailMapInstance = L.map("detailMap").setView(coords, 15);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "&copy; OpenStreetMap"
+          }).addTo(detailMapInstance);
+          L.marker(coords).addTo(detailMapInstance).bindPopup(escapeHTML(room.title)).openPopup();
+        }
+      }, 60);
+
+      document.getElementById("detailLocateBtn").addEventListener("click", () => {
+        requestUserLocation(() => openDetailModal(roomId));
+      });
     }
+
+    window.__openRoomDetail = openDetailModal;
 
     function resetFilters() {
       state.keyword = "";
@@ -1680,6 +1907,7 @@
         area: Number(document.getElementById("postArea").value),
         deposit: document.getElementById("postDeposit").value.trim() || "1 tháng",
         address: document.getElementById("postAddress").value.trim(),
+        coords: document.getElementById("postCoords").value.trim(),
         image: document.getElementById("postImage").value.trim() || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
         host: document.getElementById("postHost").value.trim() || PRIMARY_ADMIN.fullName,
         phone: document.getElementById("postPhone").value.trim() || PRIMARY_ADMIN.phone,
@@ -1699,7 +1927,7 @@
       document.getElementById("postPhone").value = PRIMARY_ADMIN.phone;
       postModal.classList.remove("open");
       renderRooms();
-      showToast("Đã đăng phòng mới lên hệ thống!");
+      showToast("Đã đăng phòng mới và ghim lên bản đồ!");
     });
 
     roomsGrid.addEventListener("click", (e) => {
@@ -1783,8 +2011,15 @@
       renderRooms();
     });
 
-    document.getElementById("closeDetailModal").addEventListener("click", () => document.getElementById("detailModal").classList.remove("open"));
+    document.getElementById("closeDetailModal").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+      if (detailMapInstance) {
+        detailMapInstance.remove();
+        detailMapInstance = null;
+      }
+    });
 
+    initOverviewMap();
     updateAuthUI();
   </script>
 </body>
